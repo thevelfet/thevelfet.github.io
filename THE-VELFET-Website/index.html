@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Explore the music, world and community of THE VELFET, an original virtual rock band.">
+<meta name="theme-color" content="#100d0e">
+<title>THE VELFET | Official Website</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="topline"><span>THE BEAUTIFUL CHAOS ERA</span><span class="topline-separator"></span><span>THE VELFET · VIRTUAL ROCK BAND</span></div>
+<header class="header" id="top">
+ <a href="#home" class="brand" aria-label="The VelFet home"><img src="assets/tvt-crest.webp" alt=""><span>THE VELFET<small>OFFICIAL WEBSITE</small></span></a>
+ <button class="menu-toggle" aria-label="Open navigation" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
+ <nav id="nav" aria-label="Main navigation">
+  <a href="#home" class="active">Home</a><a href="#music">Music</a><a href="#band">Band</a><a href="#news">News</a><a href="#tour">Tour</a><a href="#merch">Merch</a><a href="#brotherhood">Brotherhood</a>
+ </nav>
+ <a href="#brotherhood" class="header-cta">Join the Brotherhood</a>
+</header>
+<main id="main">
+<section class="hero" id="home">
+ <div class="hero-back" aria-hidden="true"></div>
+ <div class="wrap hero-inner">
+  <div class="hero-copy">
+   <p class="eyebrow"><span class="line"></span> THE DEBUT ALBUM</p>
+   <h1>BEAUTIFUL<br><em>CHAOS.</em></h1>
+   <p class="hero-sub">Love, defiance, longing and the passage of time.</p>
+   <p class="hero-description">Eleven tracks. One unmistakable voice. The debut record from THE VELFET brings the power of hard rock together with the beauty of an unforgettable melody.</p>
+   <div class="actions"><a class="button primary" href="#music">Explore the album</a><a class="button outline" href="#band">Meet the band</a></div>
+   <div class="hero-meta"><span>18 DEC 2012*</span><span>11 TRACKS</span><span>HARD ROCK</span></div>
+   <p class="micro">*Release date in the band's fictional timeline.</p>
+  </div>
+  <div class="cover-stage">
+   <div class="vinyl" aria-hidden="true"><i></i></div>
+   <img class="hero-album" src="assets/beautiful-chaos.webp" alt="Beautiful Chaos album cover: a stone statue, red roses and moonlit ruins">
+   <div class="cover-caption"><span>THE VELFET</span><span>BEAUTIFUL CHAOS</span></div>
+  </div>
+ </div>
+</section>
+<div class="manifesto"><div class="wrap manifesto-inner"><span>EST. 2011</span><div class="rule"></div><p>Six Members. One Sound. <em>One Brotherhood.</em></p><div class="rule"></div><span>USA</span></div></div>
+
+<section id="music" class="section music">
+ <div class="wrap">
+  <div class="heading"><div><p class="eyebrow">DISCOGRAPHY</p><h2>The music.</h2></div><p>From soaring guitars to quiet moments of reflection, explore the record that started it all.</p></div>
+  <div class="album-layout">
+   <div class="album-side">
+    <img src="assets/beautiful-chaos.webp" alt="Beautiful Chaos cover" class="album-cover" loading="lazy">
+    <h3>Beautiful Chaos</h3><div class="meta">Debut album · 2012 (lore) · 11 tracks</div>
+    <p>Hard Rock / Heavy Metal / Progressive Metal / Rock Ballad</p>
+    <a href="assets/beautiful-chaos.webp" class="text-link" download="The VelFet - Beautiful Chaos.webp">Download cover artwork <span aria-hidden="true">↓</span></a>
+   </div>
+   <div class="track-panel">
+     <div class="track-header"><div><h3>Tracklist</h3><p>Explore each song</p></div><label class="search-label"><span class="sr-only">Search tracks</span><input id="track-search" type="search" placeholder="Search tracks..." autocomplete="off"></label></div>
+     <div id="track-list" class="track-list" aria-live="polite"></div>
+     <div class="track-detail" id="track-detail" aria-live="polite"></div>
+     <p class="micro music-note">Audio and official streaming links haven't been connected yet.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="band" class="section band">
+ <div class="wrap">
+  <div class="heading"><div><p class="eyebrow">THE SIX</p><h2>Meet the band.</h2></div><p>Formed in the United States in 2011 in the project's fictional timeline. Six equal creative voices, not one sole leader.</p></div>
+  <div class="band-layout">
+   <article class="frontman">
+    <img src="assets/veyron.webp" alt="Concept portrait of Veyron" loading="lazy">
+    <div><span class="eyebrow">LEAD VOCALS</span><h3>Veyron</h3><p>Powerful clean vocals, expressive melodies and dynamic intensity. The distinctive white stage suit belongs exclusively to the vocalist.</p></div>
+   </article>
+   <div class="members" id="member-list"></div>
+  </div>
+  <div class="band-note"><span class="swatch white"></span><span class="swatch black"></span><div><strong>Formal, never ordinary.</strong><p>White for the lead vocalist. Black for the five instrumentalists. One signature stage identity.</p></div></div>
+ </div>
+</section>
+
+<section id="news" class="section news">
+ <div class="wrap">
+  <div class="heading"><div><p class="eyebrow">FROM THE VELFET</p><h2>Latest news.</h2></div><p>Release updates, community announcements and the band's story, all in one place.</p></div>
+  <div class="news-grid">
+   <article class="news-feature"><img src="assets/beautiful-chaos.webp" alt="" loading="lazy"><div><span class="eyebrow">MUSIC · ALBUM</span><h3>Beautiful Chaos is here.</h3><p>The debut album brings together 11 original tracks, including “IF That Were Us” and “Written in Stone”.</p><button class="text-link" data-news="album">Read announcement</button></div></article>
+   <div class="news-stack">
+    <article><span class="eyebrow">COMMUNITY</span><h3>Welcome to TvT Brotherhood.</h3><p>A home for fans, music discussions and community updates.</p><button class="text-link" data-news="community">Read announcement</button></article>
+    <article><span class="eyebrow">IDENTITY</span><h3>The silver wings of TvT.</h3><p>Our crest, burgundy and silver, and the symbol of a lasting bond.</p><button class="text-link" data-news="identity">Read announcement</button></article>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="tour" class="section tour">
+ <div class="wrap tour-inner">
+  <div><p class="eyebrow">LIVE</p><h2>On the road.</h2><p class="section-description">The stage is where rock and Brotherhood come together. Future performances, locations and setlists will be announced here.</p><a href="#news" class="button outline">See announcements</a></div>
+  <div class="tour-list"><div class="tour-top"><h3>Upcoming shows</h3><span class="quiet-tag">Awaiting announcement</span></div><p>No confirmed tour dates at the moment.</p><div class="tour-line"><span>United States</span><span>Not scheduled</span></div><div class="tour-line"><span>International dates</span><span>Not scheduled</span></div><small>There are no active ticket sales.</small></div>
+ </div>
+</section>
+
+<section id="merch" class="section merch">
+ <div class="wrap">
+  <div class="heading"><div><p class="eyebrow">THE VELFET COLLECTION</p><h2>Merchandise.</h2></div><p>Burgundy. Silver. Black. Explore concept pieces inspired by the band's identity and debut era.</p></div>
+  <div class="catalog-toolbar"><div class="filters" aria-label="Filter merchandise"><button aria-pressed="true" data-filter="all">All</button><button aria-pressed="false" data-filter="apparel">Apparel</button><button aria-pressed="false" data-filter="collectibles">Collectibles</button><button aria-pressed="false" data-filter="accessories">Accessories</button></div><button class="saved-toggle" id="saved-toggle" aria-pressed="false">♡ Saved <span id="saved-count">0</span></button></div>
+  <div id="catalog" class="catalog"></div>
+  <p class="micro catalog-note">Concept catalog only. No prices, orders, or payments are enabled.</p>
+ </div>
+</section>
+
+<section id="brotherhood" class="brotherhood">
+ <div class="wrap community-layout">
+  <div class="community-art"><img src="assets/tvt-identity.webp" alt="The VelFet silver winged crest on burgundy" loading="lazy"></div>
+  <div class="community-content"><p class="eyebrow">THE FANS · THE FAMILY OF MUSIC</p><h2>TvT<br>Brotherhood.</h2><p class="community-motto">United by Music. Bound by Brotherhood.</p><p>From album discussions and fan art to regional communities, the Brotherhood is a place to celebrate the music together. The crossed fingers 🤞 represent our bond.</p><div class="community-links"><div><strong>TvT Global</strong><span>News, community updates and music discussion</span></div><div><strong>Brotherhood Indonesia</strong><span>Regional fan community</span></div></div><button class="button primary" id="discord-info">Discord community</button><p class="micro">Official invite link pending.</p></div>
+ </div>
+</section>
+
+<section id="media" class="section media">
+ <div class="wrap">
+  <div class="heading"><div><p class="eyebrow">OFFICIAL ARTWORK</p><h2>Media gallery.</h2></div><p>Explore the visuals and symbols of THE VELFET. Select an image to view it in full.</p></div>
+  <div class="gallery">
+   <button class="gallery-item" data-image="assets/beautiful-chaos.webp" data-title="Beautiful Chaos — Album Artwork"><img src="assets/beautiful-chaos.webp" alt="Beautiful Chaos album artwork" loading="lazy"><span>Beautiful Chaos <small>Album artwork</small></span></button>
+   <button class="gallery-item" data-image="assets/tvt-identity.webp" data-title="THE VELFET — Official Identity"><img src="assets/tvt-identity.webp" alt="The VelFet burgundy and silver identity" loading="lazy"><span>THE VELFET <small>Official identity</small></span></button>
+   <button class="gallery-item" data-image="assets/veyron.webp" data-title="Veyron — Concept Portrait"><img src="assets/veyron.webp" alt="Veyron concept portrait" loading="lazy"><span>Veyron <small>Concept portrait</small></span></button>
+   <button class="gallery-item crest-gallery" data-image="assets/tvt-crest.webp" data-title="TvT — Silver Wings"><img src="assets/tvt-crest.webp" alt="TvT winged crest" loading="lazy"><span>Silver Wings <small>Official emblem</small></span></button>
+  </div>
+ </div>
+</section>
+
+<section id="contact" class="section contact">
+ <div class="wrap contact-inner"><div><p class="eyebrow">GET IN TOUCH</p><h2>Connect with TvT.</h2><p>Community announcements, press materials and official contact channels.</p></div><div><a href="#news" class="contact-row"><strong>Announcements</strong><span>Band updates</span></a><a href="#media" class="contact-row"><strong>Media & assets</strong><span>Official artwork</span></a><a href="#brotherhood" class="contact-row"><strong>Brotherhood</strong><span>Community information</span></a><p class="micro">Management, booking and press email addresses are not configured.</p></div></div>
+</section>
+</main>
+<footer>
+ <div class="wrap footer-main"><div><img src="assets/tvt-crest.webp" alt="" class="footer-crest"><h3>THE VELFET</h3><p>Six Members. One Sound. One Brotherhood.</p></div><div><span class="footer-label">EXPLORE</span><a href="#music">Music</a><a href="#band">The band</a><a href="#tour">Tour</a><a href="#merch">Merchandise</a></div><div><span class="footer-label">COMMUNITY</span><a href="#brotherhood">TvT Brotherhood</a><a href="#news">News</a><a href="#media">Media gallery</a><a href="#contact">Contact</a></div><div><span class="footer-label">OUR IDENTITY</span><p>🌹  🤞</p><p>Burgundy & silver.<br>United through music.</p></div></div>
+ <div class="wrap footer-bottom"><span>© 2026 THE VELFET project. Original virtual band.</span><span>Band history and members are fictional.</span><a href="#home">Back to top ↑</a></div>
+</footer>
+
+<dialog id="dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="Close dialog">×</button><div id="dialog-content"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

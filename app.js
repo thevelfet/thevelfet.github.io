@@ -1,37 +1,144 @@
 'use strict';
 const $ = (s, scope=document) => scope.querySelector(s);
 const $$ = (s, scope=document) => [...scope.querySelectorAll(s)];
-const tracks = [
- ['Beautiful Chaos','Title track','The central contrast of the debut era: beauty and disorder, held together by the energy of rock.'],
- ['Something About You','Track 02','Inspired by the warmth of seeing someone special even before a conversation has happened.'],
- ['IF That Were Us','Track 03','An emotional song about seeing a couple together and imagining that same closeness with someone you admire.'],
- ['Watch Me Rise','Track 04','A title that evokes determination, momentum and rising to a challenge.'],
- ['These Are the Days','Track 05','A reflective title about the moments that make up our lives.'],
- ['TiMe','Track 06','A guitar-forward track with a distinctive capitalization, and a focus on the force of the instrumentation.'],
- ['When Life Was Simple','Track 07','A nostalgic title that looks back on simpler times.'],
- ['Mr. Perfect','Track 08','A fierce, satirical song, with a heavy instrumental sound that reinforces the criticism in its theme.'],
- ['Cosmic Silence','Track 09','An atmospheric title evoking stillness and distance.'],
- ['Written in Stone','Track 10','One of the standout songs of the debut project, with its ending refined for the final release.'],
- ['TiMe (Another)','Bonus version','An alternate version of TiMe, retained as the closing track because both versions brought something different to the album.']
-];
-let selected=0; 
-const trackList = $('#track-list'), detail=$('#track-detail');
-function renderTracks(){
- const query=$('#track-search').value.trim().toLowerCase();
- const indices=tracks.map((_,i)=>i).filter(i=>tracks[i][0].toLowerCase().includes(query));
- trackList.replaceChildren();
- if (!indices.length){ const p=document.createElement('p');p.className='empty';p.textContent='No matching tracks.';trackList.append(p); }
- for(const i of indices){
-  const b=document.createElement('button');b.className='track'+(i===selected?' selected':'');b.type='button';b.dataset.track=i;b.setAttribute('aria-pressed',String(i===selected));
-  const num=document.createElement('span');num.className='track-num';num.textContent=String(i+1).padStart(2,'0');
-  const name=document.createElement('span');name.className='track-name';name.textContent=tracks[i][0];
-  const mark=document.createElement('span');mark.className='track-mark';mark.textContent=i===10?'Bonus version':i===selected?'Selected':'Details';
-  b.append(num,name,mark);b.addEventListener('click',()=>{selected=i;renderTracks(); $('[data-track="'+i+'"]').focus({preventScroll:true});});trackList.append(b);
+// Music catalog: independent of merchandise saves and the rest of the site.
+(function setupDiscography(){
+ const albums = Array.isArray(window.TVT_DISCOGRAPHY) ? window.TVT_DISCOGRAPHY : [];
+ const list = $('#track-list'), search = $('#track-search'), chooser = $('#album-chooser'), select = $('#album-select');
+ if (!albums.length) {
+  list.textContent = 'The music catalog is temporarily unavailable.';
+  $$('.music-filters button').forEach(button => button.disabled = true);
+  search.disabled = true;
+  return;
  }
- const title=document.createElement('strong');title.textContent=tracks[selected][0];const desc=document.createElement('p');desc.textContent=tracks[selected][2];detail.replaceChildren(title,desc);
-}
-$('#track-search').addEventListener('input',()=>{const q=$('#track-search').value.trim().toLowerCase();const first=tracks.findIndex(t=>t[0].toLowerCase().includes(q));if(first!==-1&&!tracks[selected][0].toLowerCase().includes(q))selected=first;renderTracks()});
-renderTracks();
+ let album = albums[0], selected = album.tracks[0]?.id || null, mode = 'all';
+ let favorites = new Set();
+ const storageKey = 'tvt-music-favorites-v1';
+ try {
+  const data = JSON.parse(localStorage.getItem(storageKey) || '[]');
+  if(Array.isArray(data)) favorites = new Set(data.filter(value => typeof value === 'string'));
+ } catch {}
+ const trackKey = track => album.id + ':' + track.id;
+ const element = (tag, className, text) => {
+  const node = document.createElement(tag);
+  if(className) node.className = className;
+  if(text !== undefined) node.textContent = text;
+  return node;
+ };
+ const releaseLabel = date => {
+  const parsed = new Date(date + 'T12:00:00Z');
+  return Number.isNaN(parsed.getTime()) ? 'Release date TBA' : new Intl.DateTimeFormat('en-GB', {day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(parsed);
+ };
+ function fillAlbum(){
+  $('#album-cover').src = album.cover;
+  $('#album-cover').alt = album.coverAlt || album.title + ' cover artwork';
+  $('#album-title').textContent = album.title;
+  $('#album-type').textContent = album.type;
+  $('#album-meta').textContent = releaseLabel(album.releaseDate) + ' · ' + album.tracks.length + (album.tracks.length===1?' track':' tracks');
+  $('#album-description').textContent = album.description;
+  $('#album-download').href = album.cover;
+  $('#album-download').download = album.title + ' - cover.' + (album.cover.split('.').pop() || 'webp');
+  $('#album-genres').replaceChildren(...(album.genres || []).map(genre => element('span','album-genre',genre)));
+  $('#track-count').textContent = album.tracks.length + (album.tracks.length===1?' track':' tracks') + (album.tracks.some(t=>t.bonus)?' · includes bonus track':'');
+  renderFeatured();
+ }
+ function renderFeatured(){
+  const featured = album.tracks.filter(track => track.featured);
+  const container = $('#featured-tracks');
+  $('#featured-section').hidden = !featured.length;
+  container.replaceChildren();
+  for(const track of featured){
+   const button = element('button','featured-track');
+   button.type='button';
+   button.append(element('span','featured-track-title',track.title), element('span','featured-track-theme',track.theme || 'Featured track'));
+   button.addEventListener('click',()=>{
+    selected=track.id; mode='all'; search.value=''; renderTracks();
+    const target = [...list.querySelectorAll('[data-track-id]')].find(node=>node.dataset.trackId===track.id);
+    target?.focus({preventScroll:true});
+    target?.scrollIntoView({block:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+   });
+   container.append(button);
+  }
+ }
+ function visibleTracks(){
+  const query = search.value.trim().toLowerCase();
+  return album.tracks.filter(track => {
+   const searchable = [track.title,track.theme,track.description].filter(Boolean).join(' ').toLowerCase();
+   return (!query || searchable.includes(query)) && (mode==='all' || (mode==='featured' && track.featured) || (mode==='favorites' && favorites.has(trackKey(track))));
+  });
+ }
+ function updateFilterUI(count){
+  $$('.music-filters button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.musicFilter===mode)));
+  $('#music-favorite-count').textContent = String(album.tracks.filter(t=>favorites.has(trackKey(t))).length);
+  $('#music-results').textContent = count === album.tracks.length ? '' : count + ' of ' + album.tracks.length + ' tracks';
+ }
+ function renderTracks(){
+  const visible = visibleTracks();
+  if(selected && !visible.some(t=>t.id===selected)) selected = visible[0]?.id || null;
+  updateFilterUI(visible.length);
+  list.replaceChildren();
+  if(!visible.length){
+   list.append(element('p','empty',mode==='favorites' && !search.value.trim() ? 'No favorites yet. Save a track using the heart button.' : 'No matching tracks. Try another search or filter.'));
+   return;
+  }
+  for(const track of visible){
+   const i=album.tracks.indexOf(track), expanded=selected===track.id, isFavorite=favorites.has(trackKey(track));
+   const item=element('article','music-track-item'+(expanded?' is-expanded':''));
+   const row=element('div','music-track-row');
+   const main=element('button','music-track-main');
+   main.type='button'; main.dataset.trackId=track.id;
+   main.setAttribute('aria-expanded',String(expanded));
+   const detailsId='music-detail-'+album.id+'-'+track.id;
+   main.setAttribute('aria-controls',detailsId);
+   const num=element('span','music-track-number',String(i+1).padStart(2,'0'));
+   const info=element('span','music-track-info');
+   info.append(element('span','music-track-title',track.title));
+   const note=[track.bonus?'Bonus version':'', track.duration||''].filter(Boolean).join(' · ');
+   if(note) info.append(element('span','music-track-caption',note));
+   const chevron=element('span','music-track-chevron',expanded?'−':'+');
+   chevron.setAttribute('aria-hidden','true');
+   main.append(num,info,chevron);
+   main.addEventListener('click',()=>{
+    selected=expanded?null:track.id;
+    renderTracks();
+    [...list.querySelectorAll('[data-track-id]')].find(b=>b.dataset.trackId===track.id)?.focus({preventScroll:true});
+   });
+   const favorite=element('button','music-favorite'+(isFavorite?' is-favorite':''),isFavorite?'♥':'♡');
+   favorite.type='button';favorite.dataset.favoriteId=track.id;
+   favorite.setAttribute('aria-label',(isFavorite?'Remove from favorites: ':'Add to favorites: ')+track.title);
+   favorite.setAttribute('aria-pressed',String(isFavorite));
+   favorite.addEventListener('click',()=>{
+    const key=trackKey(track);
+    if(favorites.has(key)) favorites.delete(key); else favorites.add(key);
+    try{localStorage.setItem(storageKey,JSON.stringify([...favorites]))}catch{}
+    renderTracks();
+    const next=[...list.querySelectorAll('[data-favorite-id]')].find(b=>b.dataset.favoriteId===track.id);
+    if(next)next.focus({preventScroll:true});
+    else $('.music-filters [data-music-filter="favorites"]').focus({preventScroll:true});
+   });
+   row.append(main,favorite); item.append(row);
+   const details=element('div','music-track-details');
+   details.id=detailsId;details.hidden=!expanded;
+   if(track.theme) details.append(element('span','music-theme',track.theme));
+   details.append(element('p','',track.description || 'Track details are not available yet.'));
+   item.append(details);list.append(item);
+  }
+ }
+ // The selector is displayed only when the catalog has more than one release.
+ for(const release of albums){
+  const option=element('option','',release.title);
+  option.value=release.id;select.append(option);
+ }
+ chooser.hidden=albums.length<2;
+ select.addEventListener('change',()=>{
+  album=albums.find(release=>release.id===select.value)||albums[0];
+  selected=album.tracks[0]?.id||null;mode='all';search.value='';
+  fillAlbum();renderTracks();
+ });
+ search.addEventListener('input',()=>{if(!selected) selected=visibleTracks()[0]?.id||null;renderTracks()});
+ $$('.music-filters button').forEach(button=>button.addEventListener('click',()=>{mode=button.dataset.musicFilter;selected=visibleTracks()[0]?.id||null;renderTracks()}));
+ fillAlbum();renderTracks();
+})();
 const members = [
  ['Zarek','Lead Guitar','Melodic solos and technical lead passages.'],
  ['Kairo','Rhythm Guitar','Riffs, chord progressions and the foundation of the guitar sound.'],
@@ -53,7 +160,7 @@ $('.dialog-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{document.body.style.overflow='';lastFocus?.focus({preventScroll:true});});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 const news={
- album:['Beautiful Chaos is here.','MUSIC · ALBUM',['The first THE VELFET album brings 11 tracks together, including a bonus alternate version of TiMe. The record moves between powerful hard rock, expressive melodies and progressive instrumental elements.','The album release belongs to the fictional band timeline of 18 December 2012. The project artwork and full tracklist are available in the Music section. Official audio links will be added when provided.']],
+ album:['Beautiful Chaos is here.','MUSIC · ALBUM',['The first THE VELFET album brings 11 tracks together, including a bonus alternate version of TiMe. The record moves between powerful hard rock, expressive melodies and progressive instrumental elements.','The album release belongs to the fictional band timeline of 18 December 2012. The project artwork and full tracklist are available in the Music section. Visit the official Suno artist profile in the Music section to listen to the releases.']],
  community:['Welcome to TvT Brotherhood.','COMMUNITY',['TvT Brotherhood is our global fan community. It brings together music discussion, fan art, official announcements, and regional spaces such as Brotherhood Indonesia.','Join the community using the official Discord link in the Brotherhood section.']],
  identity:['The silver wings of TvT.','IDENTITY',['Burgundy red and silver define the visual identity of THE VELFET. The emblem brings together a winged shield, the TvT monogram and a knot that represents the bond of the Brotherhood.','The floral symbol and crossed-fingers greeting represent beauty and connection. The signature stage look is formal clothing in white for the vocalist and black for the other members.']]
 };

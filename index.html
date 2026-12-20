@@ -8,6 +8,7 @@
 <title>THE VELFET | Official Website</title>
 <link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="styles.css">
+<script src="music-data.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
@@ -45,21 +46,43 @@
 
 <section id="music" class="section music">
  <div class="wrap">
-  <div class="heading"><div><p class="eyebrow">DISCOGRAPHY</p><h2>The music.</h2></div><p>From soaring guitars to quiet moments of reflection, explore the record that started it all.</p></div>
-  <div class="album-layout">
-   <div class="album-side">
-    <img src="assets/beautiful-chaos.webp" alt="Beautiful Chaos cover" class="album-cover" loading="lazy">
-    <h3>Beautiful Chaos</h3><div class="meta">Debut album · 2012 (lore) · 11 tracks</div>
-    <p>Hard Rock / Heavy Metal / Progressive Metal / Rock Ballad</p>
-    <a href="assets/beautiful-chaos.webp" class="text-link" download="The VelFet - Beautiful Chaos.webp">Download cover artwork <span aria-hidden="true">↓</span></a>
+  <div class="heading discography-heading">
+   <div><p class="eyebrow">DISCOGRAPHY</p><h2>The music.</h2></div>
+   <a class="button outline" href="https://suno.com/@thevft" target="_blank" rel="noopener noreferrer">Listen on Suno</a>
+  </div>
+  <div class="album-chooser" id="album-chooser" hidden>
+   <label for="album-select">Choose an album</label><select id="album-select"></select>
+  </div>
+  <div class="album-layout discography-layout">
+   <div class="album-side discography-cover">
+    <img id="album-cover" src="assets/beautiful-chaos.webp" alt="Beautiful Chaos album cover" class="album-cover" loading="lazy">
+    <p class="album-type" id="album-type">Debut studio album</p>
+    <h3 id="album-title">Beautiful Chaos</h3>
+    <div class="meta" id="album-meta">18 Dec 2012 · 11 tracks</div>
+    <p class="micro" id="album-date-note">Release date in the band's fictional timeline.</p>
+    <div class="album-genres" id="album-genres"></div>
+    <p id="album-description">The debut era brings powerful rock and expressive melodies together.</p>
+    <a id="album-download" href="assets/beautiful-chaos.webp" class="text-link" download="The VelFet - Beautiful Chaos.webp">Download cover artwork</a>
    </div>
-   <div class="track-panel">
-     <div class="track-header"><div><h3>Tracklist</h3><p>Explore each song</p></div><label class="search-label"><span class="sr-only">Search tracks</span><input id="track-search" type="search" placeholder="Search tracks..." autocomplete="off"></label></div>
-     <div id="track-list" class="track-list" aria-live="polite"></div>
-     <div class="track-detail" id="track-detail" aria-live="polite"></div>
-     <a class="button outline" href="https://suno.com/@thevft" target="_blank" rel="noopener noreferrer">Listen on Suno</a><p class="micro music-note">Visit our official Suno profile. Direct album and track links are not available yet.</p>
+   <div class="music-content">
+    <div class="featured-section" id="featured-section">
+     <h3>Featured tracks</h3>
+     <div class="featured-tracks" id="featured-tracks"></div>
+    </div>
+    <div class="track-panel">
+     <div class="track-header"><div><h3>Tracklist</h3><p id="track-count">11 tracks</p></div><label class="search-label"><span class="sr-only">Search tracks</span><input id="track-search" type="search" placeholder="Search tracks..." autocomplete="off"></label></div>
+     <div class="music-filters" role="group" aria-label="Filter tracks">
+      <button type="button" data-music-filter="all" aria-pressed="true">All tracks</button>
+      <button type="button" data-music-filter="featured" aria-pressed="false">Featured</button>
+      <button type="button" data-music-filter="favorites" aria-pressed="false">Favorites <span id="music-favorite-count">0</span></button>
+     </div>
+     <p id="music-results" class="music-results" role="status" aria-live="polite"></p>
+     <div id="track-list" class="track-list"></div>
+     <p class="micro music-note">Favorites are saved on this device. Listen to the band's releases on the official Suno profile.</p>
+    </div>
    </div>
   </div>
+  <noscript><p class="music-note">Enable JavaScript to browse albums and tracks.</p></noscript>
  </div>
 </section>
 

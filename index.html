@@ -7,10 +7,11 @@
 <meta name="theme-color" content="#100d0e">
 <title>THE VELFET | Official Website</title>
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="styles.css?v=news10">
+<link rel="stylesheet" href="styles.css?v=tour11">
 <script src="music-data.js?v=castfinal" defer></script>
 <script src="app.js?v=news10" defer></script>
 <script src="newsroom.js?v=news10" defer></script>
+<script src="tour.js?v=tour11" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -140,10 +141,49 @@
  </div>
 </section>
 
-<section id="tour" class="section tour">
- <div class="wrap tour-inner">
-  <div><p class="eyebrow">LIVE</p><h2>On the road.</h2><p class="section-description">The stage is where rock and Brotherhood come together. Future performances, locations and setlists will be announced here.</p><a href="#news" class="button outline">See announcements</a></div>
-  <div class="tour-list"><div class="tour-top"><h3>Upcoming shows</h3><span class="quiet-tag">Awaiting announcement</span></div><p>No confirmed tour dates at the moment.</p><div class="tour-line"><span>United States</span><span>Not scheduled</span></div><div class="tour-line"><span>International dates</span><span>Not scheduled</span></div><small>There are no active ticket sales.</small></div>
+<section id="tour" class="section tour tour-system">
+ <div class="wrap">
+  <div class="heading"><div><p class="eyebrow">LIVE · 2016 BAND TIMELINE</p><h2>On the road.</h2></div><p>Explore the first North American tour and festival appearances in the THE VELFET universe.</p></div>
+  <div class="tour-notice">Fictional tour schedule · No real concerts, bookings or ticket sales.</div>
+  <div class="tour-hero">
+   <div class="tour-hero-photo"><img src="assets/tvt-band-group.webp?v=castfinal" alt="Concept photograph of all six founding members"></div>
+   <div class="tour-hero-copy">
+    <p class="eyebrow">THE VELFET PRESENTS</p>
+    <h3>THE ASCENSION<span>North American Tour 2017</span></h3>
+    <p>April 7 – June 11, 2017</p>
+    <p class="tour-hero-description">The first headline tour across North America, celebrating the fourth studio album and the band's earlier music.</p>
+    <div class="tour-stat-grid"><div><strong>20</strong><span>Dates</span></div><div><strong>2</strong><span>Countries</span></div><div><strong>1</strong><span>Festival</span></div></div>
+    <a href="#tour-dates" class="button primary">Explore tour dates</a>
+   </div>
+  </div>
+  <div class="tour-festival-feature">
+   <img src="assets/tvt-crest.webp" alt="" loading="lazy">
+   <div class="tour-festival-info"><p class="eyebrow">FESTIVAL APPEARANCE · BAND LORE</p><h3>Carolina Rebellion 2017</h3><p>May 7, 2017 · Concord, North Carolina, USA</p><p class="micro">The real festival is the setting for a fictional THE VELFET performance.</p></div>
+   <button type="button" class="button outline tour-ticket" id="tour-festival-ticket" disabled>GET TICKETS</button>
+  </div>
+  <div class="tour-schedule" id="tour-dates">
+   <div class="tour-schedule-heading"><div><p class="eyebrow">APRIL — JUNE 2017</p><h3>Upcoming shows</h3></div><p>All dates are upcoming in the 2016 storyline.</p></div>
+   <div class="tour-filters" aria-label="Filter tour dates">
+    <label><span>Search</span><input id="tour-search" type="search" placeholder="City, region, festival…" autocomplete="off"></label>
+    <label><span>Country</span><select id="tour-country"><option value="all">All countries</option><option value="US">United States</option><option value="CA">Canada</option></select></label>
+    <label><span>Month</span><select id="tour-month"><option value="all">All months</option><option value="04">April</option><option value="05">May</option><option value="06">June</option></select></label>
+    <label><span>Event type</span><select id="tour-type"><option value="all">All events</option><option value="headline">Headline shows</option><option value="festival">Festivals</option></select></label>
+   </div>
+   <div class="tour-schedule-toolbar"><p id="tour-results" role="status" aria-live="polite">Loading tour dates…</p><button id="tour-reset" type="button" class="tour-clear">Clear filters</button></div>
+   <div class="tour-map-panel">
+    <div class="tour-map-header"><div><h4>Tour route</h4><p class="micro">Schematic map · Select a stop for details.</p></div><span class="tour-map-legend"><span></span> Festival</span></div>
+    <div class="tour-map-scroll" tabindex="0" aria-label="Scrollable tour route map">
+     <div id="tour-map" class="tour-map"><canvas id="tour-map-canvas" width="900" height="470" aria-hidden="true"></canvas><div id="tour-map-pins"></div></div>
+    </div>
+    <div id="tour-map-selection" class="tour-map-selection" aria-live="polite"></div>
+   </div>
+   <div id="tour-list" class="tour-dates-list"></div>
+   <noscript><p>Enable JavaScript to view the tour catalog. This schedule is fictional; no tickets are sold.</p></noscript>
+  </div>
+  <div class="tour-history">
+   <div><p class="eyebrow">THE ARCHIVE</p><h3>Tour history</h3><p class="section-description">From early supporting performances to the first headline tour.</p></div>
+   <div id="tour-history-list" class="tour-history-list"><p>Loading archive…</p></div>
+  </div>
  </div>
 </section>
 
@@ -185,6 +225,10 @@
 </footer>
 
 <dialog id="dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="Close dialog">×</button><div id="dialog-content"></div></dialog>
+<dialog id="tour-dialog" aria-labelledby="tour-dialog-title">
+ <button class="dialog-close tour-dialog-close" type="button" aria-label="Close event details">×</button>
+ <div id="tour-dialog-content"></div>
+</dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

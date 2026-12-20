@@ -1,11 +1,26 @@
 {
   "version": 1,
   "categories": [
-    {"id":"announcements","label":"Announcements"},
-    {"id":"band","label":"Band"},
-    {"id":"music","label":"Music"},
-    {"id":"tour","label":"Tour & Events"},
-    {"id":"community","label":"Brotherhood"}
+    {
+      "id": "announcements",
+      "label": "Announcements"
+    },
+    {
+      "id": "band",
+      "label": "Band"
+    },
+    {
+      "id": "music",
+      "label": "Music"
+    },
+    {
+      "id": "tour",
+      "label": "Tour & Events"
+    },
+    {
+      "id": "community",
+      "label": "Brotherhood"
+    }
   ],
   "articles": [
     {
@@ -23,79 +38,97 @@
         "The band's individual concept portraits and approved group artwork now introduce all six members together. Casual visual concepts may evolve, while the signature formal stage identity remains: white for the vocalist and black for the five instrumentalists.",
         "Six members. One sound. One Brotherhood."
       ],
-      "link": {"label":"Meet the band","href":"index.html#band"}
+      "link": {
+        "label": "Meet the band",
+        "href": "index.html#band"
+      }
     },
     {
-      "id":"welcome-to-newsroom",
-      "category":"announcements",
-      "title":"Introducing THE VELFET Newsroom",
-      "publishedOn":"2026-12-20",
-      "cover":"assets/tvt-identity.webp",
-      "coverAlt":"THE VELFET burgundy and silver visual identity",
-      "summary":"The official website brings music updates, band announcements and Brotherhood information into one place.",
-      "body":[
+      "id": "welcome-to-newsroom",
+      "category": "announcements",
+      "title": "Introducing THE VELFET Newsroom",
+      "publishedOn": "2026-12-20",
+      "cover": "assets/tvt-identity.webp",
+      "coverAlt": "THE VELFET burgundy and silver visual identity",
+      "summary": "The official website brings music updates, band announcements and Brotherhood information into one place.",
+      "body": [
         "Welcome to the Newsroom, the central place to explore updates from THE VELFET project. Announcements, releases, band news, community notes and confirmed event information have their own categories.",
         "The archive is searchable, and each article has its own link. The site is available to read without an account.",
         "Music continues to live on the official Suno artist profile, while the Brotherhood community is available on our official Discord. Future website announcements can be coordinated with community updates."
       ],
-      "link":{"label":"Explore the Newsroom","href":"index.html#news"}
+      "link": {
+        "label": "Explore the Newsroom",
+        "href": "index.html#news"
+      }
     },
     {
-      "id":"beautiful-chaos",
-      "category":"music",
-      "title":"Beautiful Chaos is here.",
-      "timelineDate":"2012-12-18",
-      "cover":"assets/beautiful-chaos.webp",
-      "coverAlt":"Beautiful Chaos album artwork",
-      "summary":"The debut record brings eleven tracks together, including IF That Were Us, Written in Stone and TiMe (Another).",
-      "body":[
+      "id": "beautiful-chaos",
+      "category": "music",
+      "title": "Beautiful Chaos is here.",
+      "timelineDate": "2012-12-18",
+      "cover": "assets/beautiful-chaos.webp",
+      "coverAlt": "Beautiful Chaos album artwork",
+      "summary": "The debut record brings eleven tracks together, including IF That Were Us, Written in Stone and TiMe (Another).",
+      "body": [
         "Beautiful Chaos is the debut album of THE VELFET. The album combines the power of hard rock with melodic, heavy and progressive elements across ten original tracks and an alternate version of TiMe.",
         "The record explores love and admiration, the passage of time, longing, resilience and reflection. The featured tracks are Beautiful Chaos, IF That Were Us and Written in Stone.",
         "In the band's fictional timeline, the album release is dated 18 December 2012. The website provides its artwork and tracklist; all listening takes place through the official Suno artist profile."
       ],
-      "link":{"label":"Explore the discography","href":"index.html#music"}
+      "link": {
+        "label": "Explore the discography",
+        "href": "index.html#music"
+      }
     },
     {
-      "id":"welcome-brotherhood",
-      "category":"community",
-      "title":"Welcome to TvT Brotherhood.",
-      "cover":"assets/tvt-identity.webp",
-      "coverAlt":"The silver winged THE VELFET crest on burgundy",
-      "summary":"A home for music discussion, fan art, project updates and regional communities.",
-      "body":[
+      "id": "welcome-brotherhood",
+      "category": "community",
+      "title": "Welcome to TvT Brotherhood.",
+      "cover": "assets/tvt-identity.webp",
+      "coverAlt": "The silver winged THE VELFET crest on burgundy",
+      "summary": "A home for music discussion, fan art, project updates and regional communities.",
+      "body": [
         "TvT Brotherhood is the global community for fans of THE VELFET. It brings together music discussions, fan art, community updates and regional spaces, including Brotherhood Indonesia.",
         "The crossed-fingers greeting represents connection, and the silver wings symbolize the identity shared by the project and community. United by Music. Bound by Brotherhood.",
         "The official Discord community link is available in the Brotherhood section. Community members should respect other fans and protect personal information."
       ],
-      "link":{"label":"Explore Brotherhood","href":"index.html#brotherhood"}
+      "link": {
+        "label": "Explore Brotherhood",
+        "href": "index.html#brotherhood"
+      }
     },
     {
-      "id":"silver-wings",
-      "category":"band",
-      "title":"The silver wings of TvT.",
-      "cover":"assets/tvt-crest.webp",
-      "coverAlt":"Silver winged TvT emblem",
-      "summary":"The meaning behind the winged crest, burgundy and silver, and the band's signature stage identity.",
-      "body":[
+      "id": "silver-wings",
+      "category": "band",
+      "title": "The silver wings of TvT.",
+      "cover": "assets/tvt-crest.webp",
+      "coverAlt": "Silver winged TvT emblem",
+      "summary": "The meaning behind the winged crest, burgundy and silver, and the band's signature stage identity.",
+      "body": [
         "The official visual identity of THE VELFET brings together burgundy red and silver. The winged shield, TvT monogram and knot express the connection at the center of the Brotherhood.",
         "The floral symbol and crossed-fingers greeting represent beauty and connection. The formal stage look gives the band a recognizable silhouette without making one member the sole creative leader.",
         "The artwork, band profiles and media gallery bring these elements together on the official website."
       ],
-      "link":{"label":"View the media gallery","href":"index.html#media"}
+      "link": {
+        "label": "View the media gallery",
+        "href": "index.html#media"
+      }
     },
     {
-      "id":"tour-status",
-      "category":"tour",
-      "title":"Tour updates and event information",
-      "cover":null,
-      "coverAlt":"",
-      "summary":"There are no confirmed tour dates or active ticket sales at this time.",
-      "body":[
-        "The tour section is the place to check for confirmed appearances, dates and event information as the virtual band project develops.",
-        "There are no confirmed dates or ticket sales at this time. The Newsroom will distinguish confirmed updates from announcements that are still being planned.",
-        "No purchase or booking is currently available through this website."
+      "id": "tour-status",
+      "category": "tour",
+      "title": "The Ascension Tour 2017",
+      "cover": "assets/tvt-band-group.webp?v=castfinal",
+      "coverAlt": "Concept photograph of all six founding members",
+      "summary": "Explore the fictional first North American tour: 20 dates across the USA and Canada, including Carolina Rebellion.",
+      "body": [
+        "In the 2016 band timeline, THE VELFET prepares for THE ASCENSION TOUR 2017, its first multi-city headline tour. The proposed itinerary spans 7 April to 11 June, covering 19 headline shows and one festival appearance.",
+        "The dates celebrate the fourth studio album planned for 2016 alongside music from the earlier records. The festival stop on 7 May places the virtual band at Carolina Rebellion in Concord, North Carolina, within the fictional story.",
+        "Visit the Tour page to explore the route, filter dates, read event details and find ticket information. This is a fictional itinerary, not an actual festival booking or ticket offer; no real tickets are for sale."
       ],
-      "link":{"label":"View tour information","href":"index.html#tour"}
+      "link": {
+        "label": "Explore the tour dates",
+        "href": "index.html#tour"
+      }
     }
   ]
 }

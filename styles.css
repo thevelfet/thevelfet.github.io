@@ -173,3 +173,79 @@ dialog{color:var(--text);background:#21181d;border:1px solid #89566b;width:min(9
  .news-reader-title{font-size:2.5rem}
  .news-reader-body p{font-size:1rem;line-height:1.75}
 }
+
+/* STEP 11 — THE ASCENSION live catalogue. */
+.tour-system{background:#171214;padding:90px 0}
+.tour-system .heading{margin-bottom:22px}
+.tour-notice{color:#dfc1cb;font-size:.79rem;border-left:3px solid #a75c75;padding:9px 12px;background:#261a20;margin-bottom:22px}
+.tour-hero{border:1px solid #654652;background:#21151b;display:grid;grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);overflow:hidden;align-items:stretch}
+.tour-hero-photo{display:flex;align-items:center;min-width:0;background:radial-gradient(ellipse,#431d2a,#100c0e 75%);border-right:1px solid #5b3946}
+.tour-hero-photo img{width:100%;height:auto;object-fit:contain;display:block}
+.tour-hero-copy{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0}
+.tour-hero-copy h3{font-family:var(--serif);font-size:clamp(2.65rem,4.6vw,4.75rem);line-height:.92;letter-spacing:-.055em;margin:3px 0 19px;color:#f1e5e9}
+.tour-hero-copy h3 span{display:block;font:600 clamp(.82rem,1.5vw,1.05rem)/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.15em;color:#d5a3b3;margin-top:15px}
+.tour-hero-copy>p:not(.eyebrow){font-size:.95rem;color:#e1ccd4}
+.tour-hero-description{margin:13px 0 22px;max-width:410px;line-height:1.62}
+.tour-stat-grid{display:grid;grid-template-columns:repeat(3,1fr);width:100%;border-block:1px solid #64424e;margin:0 0 24px;gap:8px;padding:14px 0}
+.tour-stat-grid div{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:2px}
+.tour-stat-grid strong{font-family:var(--serif);font-size:1.85rem;line-height:1;font-weight:400}
+.tour-stat-grid span{font-size:.73rem;color:#c5aeb8}
+.tour-festival-feature{margin-top:18px;display:grid;grid-template-columns:120px 1fr auto;align-items:center;gap:24px;border:1px solid #704758;background:#291923;padding:22px 26px}
+.tour-festival-feature>img{width:100%;max-height:88px;object-fit:contain}
+.tour-festival-info h3{font-size:clamp(1.55rem,2.9vw,2.5rem);margin:4px 0 5px;line-height:1.12}
+.tour-festival-info p:not(.eyebrow){color:#cab2be;font-size:.9rem}.tour-festival-info .micro{margin-top:5px;font-size:.76rem}
+.tour-schedule{margin-top:54px;scroll-margin-top:96px}
+.tour-schedule-heading{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-bottom:22px}
+.tour-schedule-heading h3,.tour-history h3{font-size:clamp(2rem,4vw,3.4rem);letter-spacing:-.035em;line-height:1.1}
+.tour-schedule-heading>p{font-size:.88rem;color:#bfaeb6;max-width:320px}
+.tour-filters{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:12px}
+.tour-filters label{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tour-filters label>span{color:#d9c5ce;font-size:.78rem;font-weight:600}
+.tour-filters input,.tour-filters select,.tour-copy-field{width:100%;min-width:0;min-height:46px;background:#21191e;color:#f4e7ec;border:1px solid #62505a;padding:10px 12px;font:inherit;font-size:.88rem;box-sizing:border-box;border-radius:0;color-scheme:dark}
+.tour-filters input::placeholder{color:#ad9ba4}
+.tour-schedule-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:15px 0}
+#tour-results{font-size:.8rem;color:#c2adb8}.tour-clear{background:none;border:0;color:#edbccd;text-decoration:underline;text-underline-offset:3px;font-size:.82rem}
+.tour-map-panel{border:1px solid #58414c;background:#1e161b;margin:17px 0 33px}
+.tour-map-header{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:16px 20px}
+.tour-map-header h4{font-family:var(--serif);font-size:1.35rem;font-weight:400}
+.tour-map-legend{color:#d5c4cd;font-size:.75rem;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.tour-map-legend>span{height:12px;width:12px;border-radius:50%;background:#dac3ca;border:1px solid #f5e8ee}
+.tour-map-scroll{overflow-x:auto;border-block:1px solid #493741;overscroll-behavior-inline:contain}
+.tour-map{position:relative;width:100%;min-width:690px;aspect-ratio:900/470;isolation:isolate}
+.tour-map canvas{height:100%;width:100%;display:block}
+#tour-map-pins{position:absolute;inset:0}
+.tour-map-pin{position:absolute;transform:translate(-50%,-50%);z-index:1;display:grid;place-items:center;font-size:clamp(10px,1vw,13px);font-weight:700;width:25px;height:25px;border:1px solid #dca0b3;background:#752641;box-shadow:0 0 0 2px #140b10a0;color:white;border-radius:50%;padding:0}
+.tour-map-pin:hover,.tour-map-pin:focus-visible,.tour-map-pin.selected{background:#f4d9e3;color:#471829;border-color:#fff;z-index:4;box-shadow:0 0 0 3px #a7637b}
+.tour-map-pin.festival-pin{background:#dac3ca;color:#371525;border-color:#fff}
+.tour-map-pin.festival-pin.selected{box-shadow:0 0 0 4px #a7637b}
+.tour-map-selection{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 20px;min-height:78px}
+.tour-map-stop strong{font-size:1rem}.tour-map-stop p{margin-top:4px}
+.tour-month-heading{font:700 .8rem/1.6 system-ui,sans-serif;letter-spacing:.13em;color:#dfb3c2;text-transform:uppercase;padding:19px 3px 10px}
+.tour-date-row{display:grid;grid-template-columns:78px minmax(150px,1.7fr) minmax(120px,1fr) auto;align-items:center;gap:18px;border:1px solid #4f3b45;background:#1f181d;padding:15px 20px;margin:0 0 9px}
+.tour-date-row:hover{border-color:#916074}
+.tour-date-festival{background:#2c1a24;border-color:#87566b}
+.tour-date-block{display:flex;flex-direction:column;gap:3px;align-items:center;border-right:1px solid #66434f;padding-right:15px;color:#e5b8c8}
+.tour-date-month,.tour-date-weekday{font-size:.68rem;font-weight:700;letter-spacing:.09em}
+.tour-date-day{font-family:var(--serif);font-size:2.2rem;line-height:1;color:#f4e4ea}
+.tour-date-weekday{color:#bda9b3;font-weight:500}
+.tour-date-info h4{font-family:var(--serif);font-weight:400;font-size:1.45rem;line-height:1.25;color:#f1e5ea;overflow-wrap:anywhere}
+.tour-date-sub{font-size:.86rem;color:#cdb9c3;margin:3px 0}.tour-date-info .micro{font-size:.72rem;color:#bba7b1}
+.tour-date-type{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.tour-type-label{font-size:.81rem;color:#e4c2ce}.tour-ticket-status{font-size:.72rem;color:#b9a4ae}
+.tour-ticket{font-size:.78rem;letter-spacing:.06em;white-space:nowrap;font-weight:700;min-height:43px;padding:10px 15px}
+.tour-ticket:disabled{opacity:.55;cursor:not-allowed}
+.tour-empty{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;border:1px solid #58414c;background:#24191e;padding:28px}
+.tour-history{border-top:1px solid #543a47;margin-top:45px;padding-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:30px}
+.tour-history-item{display:grid;grid-template-columns:80px 1fr;gap:15px;padding:22px;border:1px solid #59414b;background:#21171d;align-items:start}
+.tour-history-item h4{font-family:var(--serif);font-weight:400;font-size:1.45rem;margin:0 0 7px}.tour-history-item p{font-size:.86rem;color:#c7b4be}
+.tour-history-year{font-family:var(--serif);font-size:1.75rem;color:#ebc6d4}
+#tour-dialog{width:min(92vw,670px);padding:clamp(23px,4vw,38px);overflow:auto}
+.tour-dialog-title{font-size:clamp(2rem,4vw,3.3rem);letter-spacing:-.035em;line-height:1.1;margin:8px 28px 15px 0}
+.tour-ticket-notice{border-left:3px solid #b26b85;background:#37202b;padding:10px 13px;color:#f3d7e0;font-size:.85rem;margin-bottom:20px}
+.tour-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.tour-detail-pair{min-width:0}.tour-detail-pair dt{font-size:.73rem;color:#d1a6b8;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}.tour-detail-pair dd{font-size:.95rem;margin:0;color:#eadfe4;overflow-wrap:anywhere}
+.tour-ticket-box{padding:17px;border:1px solid #63424f;background:#24171e}.tour-ticket-box h3{font-size:1.35rem;margin-bottom:9px}.tour-ticket-box p{font-size:.9rem;line-height:1.6;margin:7px 0;color:#cbb7c1}
+.tour-dialog-actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 9px}.tour-copy-status{margin-top:8px}.tour-copy-field{margin-top:8px}
+@media(max-width:900px){.tour-hero{grid-template-columns:1fr}.tour-hero-photo{border-right:0;border-bottom:1px solid #5b3946}.tour-hero-copy{padding:28px}.tour-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.tour-festival-feature{grid-template-columns:85px 1fr auto;gap:15px;padding:17px}.tour-date-row{grid-template-columns:63px minmax(0,1fr) auto;gap:12px;padding:15px}.tour-date-type{grid-column:2;grid-row:2;flex-direction:row;flex-wrap:wrap}.tour-date-row .tour-ticket{grid-column:3;grid-row:1 / 3}.tour-date-block{grid-row:1 / 3}.tour-history{grid-template-columns:1fr;gap:10px}}
+@media(max-width:540px){.tour-system{padding:65px 0}.tour-festival-feature{grid-template-columns:60px 1fr;gap:12px}.tour-festival-feature .tour-ticket{grid-column:1/-1;width:100%}.tour-schedule{margin-top:35px}.tour-schedule-heading{flex-direction:column;align-items:start;gap:9px}.tour-filters{gap:10px}.tour-filters input,.tour-filters select{padding:10px 8px;font-size:.82rem}.tour-map-header{padding:14px 12px}.tour-map-selection{padding:13px 12px}.tour-ticket{font-size:.7rem;padding:9px 10px;letter-spacing:.02em}.tour-date-row{padding:12px 10px;grid-template-columns:48px minmax(0,1fr) auto;gap:8px}.tour-date-info h4{font-size:1.25rem}.tour-date-sub{font-size:.78rem}.tour-date-type{gap:4px 10px}.tour-type-label,.tour-ticket-status{font-size:.68rem}.tour-date-block{padding-right:8px}.tour-date-day{font-size:1.8rem}.tour-history-item{grid-template-columns:60px 1fr;padding:16px;gap:9px}.tour-map-pin{font-size:11px}}
+@media(max-width:360px){.tour-date-row .tour-ticket{grid-row:3;grid-column:1/-1}.tour-date-type{grid-column:2;grid-row:2}.tour-date-row{grid-template-columns:48px 1fr}.tour-map-selection{flex-wrap:wrap}}

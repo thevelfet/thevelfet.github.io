@@ -54,11 +54,10 @@ dialog.addEventListener('close',()=>{document.body.style.overflow='';lastFocus?.
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 const news={
  album:['Beautiful Chaos is here.','MUSIC · ALBUM',['The first THE VELFET album brings 11 tracks together, including a bonus alternate version of TiMe. The record moves between powerful hard rock, expressive melodies and progressive instrumental elements.','The album release belongs to the fictional band timeline of 18 December 2012. The project artwork and full tracklist are available in the Music section. Official audio links will be added when provided.']],
- community:['Welcome to TvT Brotherhood.','COMMUNITY',['TvT Brotherhood is our global fan community. It brings together music discussion, fan art, official announcements, and regional spaces such as Brotherhood Indonesia.','The Discord community has been set up as part of the project. Its official invitation will be added here once supplied.']],
+ community:['Welcome to TvT Brotherhood.','COMMUNITY',['TvT Brotherhood is our global fan community. It brings together music discussion, fan art, official announcements, and regional spaces such as Brotherhood Indonesia.','Join the community using the official Discord link in the Brotherhood section.']],
  identity:['The silver wings of TvT.','IDENTITY',['Burgundy red and silver define the visual identity of THE VELFET. The emblem brings together a winged shield, the TvT monogram and a knot that represents the bond of the Brotherhood.','The floral symbol and crossed-fingers greeting represent beauty and connection. The signature stage look is formal clothing in white for the vocalist and black for the other members.']]
 };
 $$('[data-news]').forEach(b=>b.addEventListener('click',()=>{const [t,c,p]=news[b.dataset.news];openDialog(t,c,p)}));
-$('#discord-info').addEventListener('click',()=>openDialog('TvT Brotherhood on Discord','COMMUNITY',['The Brotherhood server is the space for news, music discussions, fan art, and global or country-specific community channels.','An official Discord invite URL has not been added to this website yet.']));
 
 const products=[
  {id:'tee',name:'Silver Wings T-shirt',category:'apparel',label:'Apparel',visual:'tee',description:'A proposed black T-shirt featuring the silver TvT winged emblem. The design follows the formal, monochrome side of the band’s identity.'},

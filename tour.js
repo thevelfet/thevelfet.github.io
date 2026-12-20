@@ -106,24 +106,24 @@
  const offsets={'san-francisco':[-17,0],'sacramento':[14,-17],'los-angeles':[-13,-8],'san-diego':[10,11],'washington-dc':[-18,14],'philadelphia':[0,-3],'new-york':[19,1],'boston':[10,-14],'montreal':[8,-13],'toronto':[4,-13],'detroit':[-10,3]};
  function mapPinPosition(e){const [x,y]=project(e.lon,e.lat);const [dx,dy]=offsets[e.id]||[0,0];return [x+dx,y+dy];}
  function drawMap(){
-  ctx.clearRect(0,0,W,H);ctx.fillStyle='#171014';ctx.fillRect(0,0,W,H);
-  path(outline,true);ctx.fillStyle='#30272c';ctx.fill();ctx.strokeStyle='#5c4e55';ctx.lineWidth=1.2;ctx.stroke();
-  for(const lake of greatLakes){path(lake,true);ctx.fillStyle='#171014';ctx.fill();ctx.strokeStyle='#62545a';ctx.stroke();}
-  ctx.setLineDash([4,5]);ctx.strokeStyle='#79646d';ctx.lineWidth=1;
+  ctx.clearRect(0,0,W,H);ctx.fillStyle='#f4f0eb';ctx.fillRect(0,0,W,H);
+  path(outline,true);ctx.fillStyle='#dfd6d1';ctx.fill();ctx.strokeStyle='#aa9998';ctx.lineWidth=1.2;ctx.stroke();
+  for(const lake of greatLakes){path(lake,true);ctx.fillStyle='#f4f0eb';ctx.fill();ctx.strokeStyle='#b09e9d';ctx.stroke();}
+  ctx.setLineDash([4,5]);ctx.strokeStyle='#ab9397';ctx.lineWidth=1;
   path([[-124,49],[-95,49],[-89,48],[-84.8,46],[-82.5,43.3],[-79,43.5],[-75,45],[-67,45]]);ctx.stroke();
-  ctx.setLineDash([]);ctx.fillStyle='#b7a8af';ctx.font='600 13px system-ui';ctx.textAlign='center';
+  ctx.setLineDash([]);ctx.fillStyle='#655358';ctx.font='600 13px system-ui';ctx.textAlign='center';
   mapText('CANADA',-104,51);mapText('UNITED STATES',-102,43.5);
-  ctx.font='italic 12px system-ui';ctx.fillStyle='#9d8792';
+  ctx.font='italic 12px system-ui';ctx.fillStyle='#796970';
   mapText('Pacific Ocean',-125,29);mapText('Atlantic Ocean',-69,34);mapText('Gulf of Mexico',-88.5,26.7);
   if(events.length){
-   path(events.map(e=>[e.lon,e.lat]));ctx.strokeStyle='#a65f78';ctx.lineWidth=2;ctx.setLineDash([7,5]);ctx.stroke();ctx.setLineDash([]);
+   path(events.map(e=>[e.lon,e.lat]));ctx.strokeStyle='#82364d';ctx.lineWidth=2;ctx.setLineDash([7,5]);ctx.stroke();ctx.setLineDash([]);
   }
   const allowed=new Set(filtered.map(e=>e.id));pinLayer.replaceChildren();
   for(const e of events){
    if(!allowed.has(e.id))continue;
    const [x,y]=project(e.lon,e.lat),[px,py]=mapPinPosition(e);
-   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(px,py);ctx.strokeStyle='#ce95a7';ctx.lineWidth=1;ctx.stroke();
-   ctx.beginPath();ctx.arc(x,y,2.2,0,Math.PI*2);ctx.fillStyle='#e3bac8';ctx.fill();
+   ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(px,py);ctx.strokeStyle='#a85e72';ctx.lineWidth=1;ctx.stroke();
+   ctx.beginPath();ctx.arc(x,y,2.2,0,Math.PI*2);ctx.fillStyle='#7d233a';ctx.fill();
    const b=el('button','tour-map-pin'+(e.type==='festival'?' festival-pin':'')+(chosen?.id===e.id?' selected':''),String(e.order));b.type='button';
    b.style.left=(px/W*100)+'%';b.style.top=(py/H*100)+'%';
    b.setAttribute('aria-label','Stop '+e.order+': '+location(e)+', '+asDate(e));

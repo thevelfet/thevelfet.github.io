@@ -150,8 +150,8 @@ $('.dialog-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{document.body.style.overflow='';lastFocus?.focus({preventScroll:true});});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 const products=[
- {id:'tee',name:'Silver Wings T-shirt',category:'apparel',label:'Apparel',visual:'tee',description:'A black T-shirt design featuring the silver TvT winged emblem. The design follows the formal, monochrome side of the band’s identity.'},
- {id:'poster',name:'Beautiful Chaos Art Print',category:'collectibles',label:'Collectibles',visual:'poster',description:'An album-art print design with the debut era’s stone statue, red roses and moonlit ruins.'},
+ {id:'tee',name:'Silver Wings T-shirt',category:'apparel',label:'Apparel',visual:'tee',description:'An ivory T-shirt design featuring the TvT winged emblem, with black and burgundy colorways planned.'},
+ {id:'fallen-print',name:'Fallen Angel Art Print',category:'collectibles',label:'Collectibles',visual:'poster',description:'A marble-inspired art print featuring the Fallen Angel emblem. This is part of the general emblem collection, not an album collection.'},
  {id:'pick',name:'Burgundy Guitar Pick',category:'accessories',label:'Accessories',visual:'pick',description:'A guitar pick design in deep burgundy with a silver TvT monogram.'},
  {id:'patch',name:'Brotherhood Crest Patch',category:'accessories',label:'Accessories',visual:'patch',description:'A circular patch design featuring the official burgundy and silver crest.'}
 ];
@@ -161,7 +161,7 @@ let toastTimer;function toast(msg){const t=$('#toast');t.textContent=msg;t.class
 function productVisual(product){
  const box=document.createElement('div');box.className='product-visual';box.setAttribute('aria-hidden','true');
  if(product.visual==='tee'){const v=document.createElement('div');v.className='product-tee';const i=document.createElement('img');i.src='assets/tvt-crest.webp';i.alt='';v.append(i);box.append(v)}
- if(product.visual==='poster'){const i=document.createElement('img');i.className='product-print';i.src='assets/beautiful-chaos.webp';i.alt='';box.append(i)}
+ if(product.visual==='poster'){const i=document.createElement('img');i.className='product-print';i.src='assets/tvt-fallen-angel.png';i.alt='';box.append(i)}
  if(product.visual==='pick'){const v=document.createElement('div');v.className='product-pick';v.textContent='TvT';box.append(v)}
  if(product.visual==='patch'){const v=document.createElement('div');v.className='product-patch';const i=document.createElement('img');i.src='assets/tvt-identity.webp';i.alt='';v.append(i);box.append(v)}
  return box;
@@ -179,7 +179,7 @@ function renderCatalog(){
  }
 }
 $$('.filters button').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;renderCatalog()}));$('#saved-toggle').addEventListener('click',()=>{savedOnly=!savedOnly;renderCatalog()});renderCatalog();
-$$('.gallery-item').forEach(b=>b.addEventListener('click',()=>{let img=document.createElement('img');img.className='dialog-img';img.src=b.dataset.image;img.alt=b.dataset.title;let link=document.createElement('a');link.className='button outline';link.href=b.dataset.image;link.download=b.dataset.title+'.webp';link.textContent='Download artwork';openDialog(b.dataset.title,'MEDIA GALLERY',[img,link])}));
+$$('.gallery-item').forEach(b=>b.addEventListener('click',()=>{let img=document.createElement('img');img.className='dialog-img';img.src=b.dataset.image;img.alt=b.dataset.title;let link=document.createElement('a');link.className='button outline';link.href=b.dataset.image;link.download=b.dataset.title+'.'+(b.dataset.image.split('?')[0].split('.').pop()||'webp');link.textContent='Download artwork';openDialog(b.dataset.title,'MEDIA GALLERY',[img,link])}));
 const menu=$('.menu-toggle'),nav=$('#nav');
 function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation')}
 menu.addEventListener('click',()=>{const isOpen=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(isOpen));menu.setAttribute('aria-label',isOpen?'Close navigation':'Open navigation')});

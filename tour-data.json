@@ -21,12 +21,16 @@
       "country": "US",
       "type": "headline",
       "title": "The Ascension Tour",
-      "venue": null,
+      "venue": "The Warfield",
       "lat": 37.775,
       "lon": -122.419,
-      "ticketStatus": "coming-soon",
+      "ticketStatus": "no-listing",
       "fictional": true,
-      "stageRole": "Headline show"
+      "stageRole": "Headline show",
+      "venueUrl": "https://www.thewarfieldtheatre.com/home",
+      "venueLinkLabel": "Official venue / event calendar",
+      "venueNote": null,
+      "ticketPath": "index.html?event=san-francisco#tour"
     },
     {
       "id": "sacramento",
@@ -38,12 +42,16 @@
       "country": "US",
       "type": "headline",
       "title": "The Ascension Tour",
-      "venue": null,
+      "venue": "Ace of Spades",
       "lat": 38.582,
       "lon": -121.494,
-      "ticketStatus": "coming-soon",
+      "ticketStatus": "no-listing",
       "fictional": true,
-      "stageRole": "Headline show"
+      "stageRole": "Headline show",
+      "venueUrl": "https://www.aceofspadessac.com/shows",
+      "venueLinkLabel": "Official venue / event calendar",
+      "venueNote": null,
+      "ticketPath": "index.html?event=sacramento#tour"
     },
     {
       "id": "los-angeles",
@@ -55,12 +63,16 @@
       "country": "US",
       "type": "headline",
       "title": "The Ascension Tour",
-      "venue": null,
+      "venue": "Hollywood Palladium",
       "lat": 34.052,
       "lon": -118.244,
-      "ticketStatus": "coming-soon",
+      "ticketStatus": "no-listing",
       "fictional": true,
-      "stageRole": "Headline show"
+      "stageRole": "Headline show",
+      "venueUrl": "https://www.hollywoodpalladium.com/shows",
+      "venueLinkLabel": "Official venue / event calendar",
+      "venueNote": null,
+      "ticketPath": "index.html?event=los-angeles#tour"
     },
     {
       "id": "san-diego",
@@ -72,12 +84,16 @@
       "country": "US",
       "type": "headline",
       "title": "The Ascension Tour",
-      "venue": null,
+      "venue": "SOMA",
       "lat": 32.716,
       "lon": -117.161,
-      "ticketStatus": "coming-soon",
+      "ticketStatus": "no-listing",
       "fictional": true,
-      "stageRole": "Headline show"
+      "stageRole": "Headline show",
+      "venueUrl": "https://www.somasandiego.com/",
+      "venueLinkLabel": "Official venue / event calendar",
+      "venueNote": null,
+      "ticketPath": "index.html?event=san-diego#tour"
     },
     {
       "id": "phoenix",
@@ -89,12 +105,16 @@
       "country": "US",
       "type": "headline",
       "title": "The Ascension Tour",
-      "venue": null,
+      "venue": "Celebrity Theatre",
       "lat": 33.448,
       "lon": -112.074,
-      "ticketStatus": "coming-soon",
+      "ticketStatus": "no-listing",
       "fictional": true,
-      "stageRole": "Headline show"
+      "stageRole": "Headline show",
+      "venueUrl": "https://www.celebritytheatre.com/",
+      "venueLinkLabel": "Official venue / event calendar",
+      "venueNote": null,
+      "ticketPath": "index.html?event=phoenix#tour"
     },
     {
       "id": "dallas",
@@ -106,12 +126,16 @@
       "country": "US",
       "type": "headline",
       "title": "The Ascension Tour",
-      "venue": null,
+      "venue": "South Side Ballroom",
       "lat": 32.777,
       "lon": -96.797,
-      "ticketStatus": "coming-soon",
+      "ticketStatus": "no-listing",
       "fictional": true,
-      "stageRole": "Headline show"
+      "stageRole": "Headline show",
+      "venueUrl": "https://southsideballroomdallas.com/events/",
+      "venueLinkLabel": "Official venue / event calendar",
+      "venueNote": null,
+      "ticketPath": "index.html?event=dallas#tour"
     },
     {
       "id": "houston",
@@ -123,12 +147,16 @@
       "country": "US",
       "type": "headline",
       "title": "The Ascension Tour",
-      "venue": null,
+      "venue": "House of Blues Houston",
       "lat": 29.76,
       "lon": -95.37,
-      "ticketStatus": "coming-soon",
+      "ticketStatus": "no-listing",
       "fictional": true,
-      "stageRole": "Headline show"
+      "stageRole": "Headline show",
+      "venueUrl": "https://houston.houseofblues.com/",
+      "venueLinkLabel": "Official venue / event calendar",
+      "venueNote": null,
+      "ticketPath": "index.html?event=houston#tour"
     },
     {
       "id": "new-orleans",
@@ -140,12 +168,16 @@
       "country": "US",
       "type": "headline",
       "title": "The Ascension Tour",
-      "venue": null,
+      "venue": "House of Blues New Orleans",
       "lat": 29.951,
       "lon": -90.072,
-      "ticketStatus": "coming-soon",
+      "ticketStatus": "no-listing",
       "fictional": true,
-      "stageRole": "Headline show"
+      "stageRole": "Headline show",
+      "venueUrl": "https://neworleans.houseofblues.com/shows/rooms/music-hall",
+      "venueLinkLabel": "Official venue / event calendar",
+      "venueNote": null,
+      "ticketPath": "index.html?event=new-orleans#tour"
     },
     {
       "id": "atlanta",
@@ -157,12 +189,16 @@
       "country": "US",
       "type": "headline",
       "title": "The Ascension Tour",
-      "venue": null,
+      "venue": "Tabernacle",
       "lat": 33.749,
       "lon": -84.388,
-      "ticketStatus": "coming-soon",
+      "ticketStatus": "no-listing",
       "fictional": true,
-      "stageRole": "Headline show"
+      "stageRole": "Headline show",
+      "venueUrl": "https://www.tabernacleatl.com/shows",
+      "venueLinkLabel": "Official venue / event calendar",
+      "venueNote": null,
+      "ticketPath": "index.html?event=atlanta#tour"
     },
     {
       "id": "carolina-rebellion",
@@ -174,12 +210,16 @@
       "country": "US",
       "type": "festival",
       "title": "Carolina Rebellion 2017",
-      "venue": "Rock City Campgrounds (festival setting)",
+      "venue": "Rock City Campgrounds at Charlotte Motor Speedway",
       "lat": 35.409,
       "lon": -80.579,
-      "ticketStatus": "coming-soon",
+      "ticketStatus": "no-listing",
       "fictional": true,
-      "stageRole": "Supporting festival act"
+      "stageRole": "Supporting festival act",
+      "venueUrl": "https://www.am-media.net/press_releases/2017/05-11-17-CR.html",
+      "venueLinkLabel": "Festival archive",
+      "venueNote": "Historical festival press release; not a THE VELFET ticket page.",
+      "ticketPath": "index.html?event=carolina-rebellion#tour"
     },
     {
       "id": "washington-dc",
@@ -191,12 +231,16 @@
       "country": "US",
       "type": "headline",
       "title": "The Ascension Tour",
-      "venue": null,
+      "venue": "9:30 Club",
       "lat": 38.907,
       "lon": -77.037,
-      "ticketStatus": "coming-soon",
+      "ticketStatus": "no-listing",
       "fictional": true,
-      "stageRole": "Headline show"
+      "stageRole": "Headline show",
+      "venueUrl": "https://www.livenation.com/venue/KovZpZA7knFA/9-30-club-events",
+      "venueLinkLabel": "Official venue / event calendar",
+      "venueNote": null,
+      "ticketPath": "index.html?event=washington-dc#tour"
     },
     {
       "id": "philadelphia",
@@ -208,12 +252,16 @@
       "country": "US",
       "type": "headline",
       "title": "The Ascension Tour",
-      "venue": null,
+      "venue": "Electric Factory",
       "lat": 39.953,
       "lon": -75.165,
-      "ticketStatus": "coming-soon",
+      "ticketStatus": "no-listing",
       "fictional": true,
-      "stageRole": "Headline show"
+      "stageRole": "Headline show",
+      "venueUrl": "https://www.bowerypresents.com/franklin-music-hall/",
+      "venueLinkLabel": "Official venue / event calendar",
+      "venueNote": "Now known as Franklin Music Hall.",
+      "ticketPath": "index.html?event=philadelphia#tour"
     },
     {
       "id": "new-york",
@@ -225,12 +273,16 @@
       "country": "US",
       "type": "headline",
       "title": "The Ascension Tour",
-      "venue": null,
+      "venue": "Terminal 5",
       "lat": 40.713,
       "lon": -74.006,
-      "ticketStatus": "coming-soon",
+      "ticketStatus": "no-listing",
       "fictional": true,
-      "stageRole": "Headline show"
+      "stageRole": "Headline show",
+      "venueUrl": "https://bowerypresents.com/terminal-5/",
+      "venueLinkLabel": "Official venue / event calendar",
+      "venueNote": null,
+      "ticketPath": "index.html?event=new-york#tour"
     },
     {
       "id": "boston",
@@ -242,12 +294,16 @@
       "country": "US",
       "type": "headline",
       "title": "The Ascension Tour",
-      "venue": null,
+      "venue": "House of Blues Boston",
       "lat": 42.36,
       "lon": -71.059,
-      "ticketStatus": "coming-soon",
+      "ticketStatus": "no-listing",
       "fictional": true,
-      "stageRole": "Headline show"
+      "stageRole": "Headline show",
+      "venueUrl": "https://boston.houseofblues.com/shows",
+      "venueLinkLabel": "Official venue / event calendar",
+      "venueNote": null,
+      "ticketPath": "index.html?event=boston#tour"
     },
     {
       "id": "montreal",
@@ -259,12 +315,16 @@
       "country": "CA",
       "type": "headline",
       "title": "The Ascension Tour",
-      "venue": null,
+      "venue": "Métropolis",
       "lat": 45.502,
       "lon": -73.567,
-      "ticketStatus": "coming-soon",
+      "ticketStatus": "no-listing",
       "fictional": true,
-      "stageRole": "Headline show"
+      "stageRole": "Headline show",
+      "venueUrl": "https://mtelus.com/en/events",
+      "venueLinkLabel": "Official venue / event calendar",
+      "venueNote": "Renamed MTELUS in September 2017.",
+      "ticketPath": "index.html?event=montreal#tour"
     },
     {
       "id": "toronto",
@@ -276,12 +336,16 @@
       "country": "CA",
       "type": "headline",
       "title": "The Ascension Tour",
-      "venue": null,
+      "venue": "Danforth Music Hall",
       "lat": 43.653,
       "lon": -79.383,
-      "ticketStatus": "coming-soon",
+      "ticketStatus": "no-listing",
       "fictional": true,
-      "stageRole": "Headline show"
+      "stageRole": "Headline show",
+      "venueUrl": "https://www.thedanforth.com/shows",
+      "venueLinkLabel": "Official venue / event calendar",
+      "venueNote": null,
+      "ticketPath": "index.html?event=toronto#tour"
     },
     {
       "id": "detroit",
@@ -293,12 +357,16 @@
       "country": "US",
       "type": "headline",
       "title": "The Ascension Tour",
-      "venue": null,
+      "venue": "The Fillmore Detroit",
       "lat": 42.331,
       "lon": -83.046,
-      "ticketStatus": "coming-soon",
+      "ticketStatus": "no-listing",
       "fictional": true,
-      "stageRole": "Headline show"
+      "stageRole": "Headline show",
+      "venueUrl": "https://www.thefillmoredetroit.com/shows",
+      "venueLinkLabel": "Official venue / event calendar",
+      "venueNote": null,
+      "ticketPath": "index.html?event=detroit#tour"
     },
     {
       "id": "chicago",
@@ -310,12 +378,16 @@
       "country": "US",
       "type": "headline",
       "title": "The Ascension Tour",
-      "venue": null,
+      "venue": "Riviera Theatre",
       "lat": 41.878,
       "lon": -87.63,
-      "ticketStatus": "coming-soon",
+      "ticketStatus": "no-listing",
       "fictional": true,
-      "stageRole": "Headline show"
+      "stageRole": "Headline show",
+      "venueUrl": "https://www.jamusa.com/venues/detail/riviera-theatre",
+      "venueLinkLabel": "Official venue / event calendar",
+      "venueNote": null,
+      "ticketPath": "index.html?event=chicago#tour"
     },
     {
       "id": "denver",
@@ -327,12 +399,16 @@
       "country": "US",
       "type": "headline",
       "title": "The Ascension Tour",
-      "venue": null,
+      "venue": "Ogden Theatre",
       "lat": 39.739,
       "lon": -104.99,
-      "ticketStatus": "coming-soon",
+      "ticketStatus": "no-listing",
       "fictional": true,
-      "stageRole": "Headline show"
+      "stageRole": "Headline show",
+      "venueUrl": "https://ogdentheatre.com/calendar/",
+      "venueLinkLabel": "Official venue / event calendar",
+      "venueNote": null,
+      "ticketPath": "index.html?event=denver#tour"
     },
     {
       "id": "las-vegas",
@@ -344,12 +420,16 @@
       "country": "US",
       "type": "headline",
       "title": "The Ascension Tour",
-      "venue": null,
+      "venue": "Brooklyn Bowl Las Vegas",
       "lat": 36.17,
       "lon": -115.14,
-      "ticketStatus": "coming-soon",
+      "ticketStatus": "no-listing",
       "fictional": true,
-      "stageRole": "Headline show"
+      "stageRole": "Headline show",
+      "venueUrl": "https://lasvegas.brooklynbowl.com/shows",
+      "venueLinkLabel": "Official venue / event calendar",
+      "venueNote": null,
+      "ticketPath": "index.html?event=las-vegas#tour"
     }
   ],
   "history": [

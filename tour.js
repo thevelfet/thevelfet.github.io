@@ -17,25 +17,38 @@
  const countryName=e=>e.country==='CA'?'Canada':'USA';
  const location=e=>e.city+', '+e.regionCode;
  const typeLabel=e=>e.type==='festival'?'Festival appearance':'Headline show';
- const statusLabel=e=>({'coming-soon':'Coming soon (lore)','on-sale':'On sale (lore)','sold-out':'Sold out (lore)','cancelled':'Cancelled (lore)'})[e.ticketStatus]||'To be announced';
+ const statusLabel=e=>({'no-listing':'Ticket information','coming-soon':'Coming soon (storyline)','on-sale':'On sale (lore)','sold-out':'Sold out (lore)','cancelled':'Cancelled (lore)'})[e.ticketStatus]||'To be announced';
  const asDate=e=>fmt(e.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
  let events=[], filtered=[], chosen=null, history=[], lastFocus=null;
  const getLink=e=>{const u=new URL(window.location.href);u.searchParams.set('event',e.id);u.hash='tour';return u.href;};
- const button=(e,cls='button outline tour-ticket')=>{
-  const b=el('button',cls,'GET TICKETS'); b.type='button';
+ const ticketPath=e=>'index.html?event='+encodeURIComponent(e.id)+'#tour';
+ const bindTicket=(b,e)=>{
+  b.href=ticketPath(e);
   b.setAttribute('aria-label','GET TICKETS — '+location(e));
-  b.addEventListener('click',()=>openDetails(e)); return b;
+  b.addEventListener('click',event=>{
+   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button>0)return;
+   event.preventDefault();openDetails(e);
+  });return b;
  };
+ const button=(e,cls='button outline tour-ticket')=>bindTicket(el('a',cls,'GET TICKETS'),e);
+ const validVenueLink=value=>{try{return new URL(value).protocol==='https:';}catch{return false;}};
+
  const pair=(label,value)=>{const group=el('div','tour-detail-pair');group.append(el('dt','',label),el('dd','',value));return group;};
  function openDetails(e){
   lastFocus=document.activeElement; dialogContent.replaceChildren();
   const heading=el('h2','tour-dialog-title',location(e));heading.id='tour-dialog-title';
   const meta=el('p','eyebrow',e.title.toUpperCase());
-  const warning=el('p','tour-ticket-notice','Fictional event · No real tickets are available.');
+  const warning=el('p','tour-ticket-notice','Virtual band tour concept · No actual event booking or ticket listing.');
   const details=el('dl','tour-detail-grid');
   details.append(pair('Date',asDate(e)),pair('Country',countryName(e)),pair('Venue',e.venue||'To be announced'),pair('Performance',e.stageRole||typeLabel(e)),pair('Event type',typeLabel(e)),pair('Ticket status',statusLabel(e)));
   const ticketBox=el('div','tour-ticket-box');
-  ticketBox.append(el('h3','','Ticket information'),el('p','',e.type==='festival'?'Carolina Rebellion was a real festival; THE VELFET’s participation is a fictional storyline.':'This date is part of the virtual band’s 2017 Ascension Tour storyline.'),el('p','','No tickets, bookings, prices or payments are offered on this website.'));
+  ticketBox.append(el('h3','','Ticket information'),el('p','',e.type==='festival'?'View the historical festival archive for information about Carolina Rebellion. The archive does not list a real THE VELFET appearance.':'Visit the venue’s official website or current event calendar for information about the location. There is no listing for this THE VELFET date.'));
+  if(e.venueNote)ticketBox.append(el('p','micro',e.venueNote));
+  if(validVenueLink(e.venueUrl)){
+   const venueLink=el('a','button outline tour-venue-link',e.venueLinkLabel||'Venue information');
+   venueLink.href=e.venueUrl;venueLink.target='_blank';venueLink.rel='noopener noreferrer';
+   ticketBox.append(venueLink);
+  }
   const actions=el('div','tour-dialog-actions');
   const copy=el('button','button outline','Copy event link');copy.type='button';
   const back=el('button','button primary','Back to tour');back.type='button';back.addEventListener('click',()=>dialog.close());
@@ -151,7 +164,7 @@
    const data=await response.json();
    if(!Array.isArray(data.events)||!Array.isArray(data.history))throw new Error('Invalid data');
    const ids=new Set();events=data.events.filter(e=>{
-    if(!e||typeof e.id!=='string'||!/^[a-z0-9-]+$/.test(e.id)||ids.has(e.id)||!dateValid(e.date)||typeof e.city!=='string'||typeof e.title!=='string'||!['US','CA'].includes(e.country)||!['headline','festival'].includes(e.type)||!Number.isFinite(e.lat)||!Number.isFinite(e.lon)||e.fictional!==true)return false;
+    if(!e||typeof e.venue!=='string'||!validVenueLink(e.venueUrl)||typeof e.id!=='string'||!/^[a-z0-9-]+$/.test(e.id)||ids.has(e.id)||!dateValid(e.date)||typeof e.city!=='string'||typeof e.title!=='string'||!['US','CA'].includes(e.country)||!['headline','festival'].includes(e.type)||!Number.isFinite(e.lat)||!Number.isFinite(e.lon)||e.fictional!==true)return false;
     ids.add(e.id);return true;
    }).sort((a,b)=>a.date.localeCompare(b.date));
    history=data.history.filter(e=>e&&Number.isInteger(e.year)&&typeof e.title==='string'&&typeof e.description==='string');
@@ -159,7 +172,7 @@
    filterInputs.forEach((n,i)=>n.addEventListener(i===0?'input':'change',applyFilters));
    $('#tour-reset').addEventListener('click',resetFilters);
    const festival=events.find(e=>e.type==='festival');
-   if(festival){const b=$('#tour-festival-ticket');b.disabled=false;b.addEventListener('click',()=>openDetails(festival));}
+   if(festival){bindTicket($('#tour-festival-ticket'),festival);}
    applyFilters();drawHistory();
    const eventId=new URLSearchParams(window.location.search).get('event');
    const linked=events.find(e=>e.id===eventId);if(linked)openDetails(linked);

@@ -16,7 +16,7 @@
  const dateValid=date=>typeof date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&!isNaN(Date.parse(date));
  const countryName=e=>e.country==='CA'?'Canada':'USA';
  const location=e=>e.city+', '+e.regionCode;
- const typeLabel=e=>e.type==='festival'?'Festival appearance':'Headline show';
+ const typeLabel=e=>e.type==='festival'?'Festival reference':'Headline show';
  const statusLabel=e=>({'no-listing':'Festival organizer','coming-soon':'COMING SOON','on-sale':'AVAILABLE','sold-out':'SOLD OUT','cancelled':'Cancelled'})[e.ticketStatus]||'To be announced';
  const asDate=e=>fmt(e.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
  let events=[], filtered=[], chosen=null, history=[], lastFocus=null;
@@ -25,7 +25,7 @@
  const bindTicket=(b,e)=>{
   b.href=ticketPath(e);
   b.textContent=e.type==='festival'?'EVENT INFO':'GET TICKETS';
-  b.setAttribute('aria-label',(e.type==='festival'?'FESTIVAL INFORMATION — ':'GET DEMO TICKETS — ')+location(e));
+  b.setAttribute('aria-label',(e.type==='festival'?'FESTIVAL INFORMATION — ':'OPEN TICKETING PREVIEW — ')+location(e));
   return b;
  };
  const button=(e,cls='button outline tour-ticket')=>bindTicket(el('a',cls,'GET TICKETS'),e);
@@ -36,11 +36,11 @@
   lastFocus=document.activeElement; dialogContent.replaceChildren();
   const heading=el('h2','tour-dialog-title',location(e));heading.id='tour-dialog-title';
   const meta=el('p','eyebrow',e.title.toUpperCase());
-  const warning=el('p','tour-ticket-notice','2016–2017 story timeline · No actual THE VELFET tickets are offered.');
+  const warning=el('p','tour-ticket-notice','Ticketing Preview · Tour dates unconfirmed; no ticket sales.');
   const details=el('dl','tour-detail-grid');
-  details.append(pair('Date',asDate(e)),pair('Country',countryName(e)),pair('Venue',e.venue||'To be announced'),pair('Performance',e.stageRole||typeLabel(e)),pair('Event type',typeLabel(e)),pair('Timeline ticket status',statusLabel(e)));
+  details.append(pair('Date',asDate(e)),pair('Country',countryName(e)),pair('Venue',e.venue||'To be announced'),pair('Performance',e.stageRole||typeLabel(e)),pair('Event type',typeLabel(e)),pair('Ticket status',statusLabel(e)));
   const ticketBox=el('div','tour-ticket-box');
-  ticketBox.append(el('h3','','Ticket information'),el('p','',e.type==='festival'?'View the historical festival archive for information about Carolina Rebellion. The archive does not list a real THE VELFET appearance.':'Visit the venue’s official website or current event calendar for information about the location. There is no listing for this THE VELFET date.'));
+  ticketBox.append(el('h3','','Ticket information'),el('p','',e.type==='festival'?'View the Carolina Rebellion festival archive.':'Visit the venue’s official website for location information.'));
   if(e.venueNote)ticketBox.append(el('p','micro',e.venueNote));
   if(validVenueLink(e.venueUrl)){
    const venueLink=el('a','button outline tour-venue-link',e.venueLinkLabel||'Venue information');

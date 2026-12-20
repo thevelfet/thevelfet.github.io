@@ -3,7 +3,7 @@
  *
  * Add future albums to this array. Give each album and each track a unique,
  * permanent id. Put cover artwork in assets/. Release dates are in the
- * fictional band timeline; do not add invented track durations.
+ * project chronology; do not add invented track durations.
  * A track can have an optional duration ("4:25") and featured: true.
  * This site uses one artist-profile link, not individual song URLs.
  */

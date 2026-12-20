@@ -150,10 +150,10 @@ $('.dialog-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{document.body.style.overflow='';lastFocus?.focus({preventScroll:true});});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 const products=[
- {id:'tee',name:'Silver Wings T-shirt',category:'apparel',label:'Apparel',visual:'tee',description:'A proposed black T-shirt featuring the silver TvT winged emblem. The design follows the formal, monochrome side of the band’s identity.'},
- {id:'poster',name:'Beautiful Chaos Art Print',category:'collectibles',label:'Collectibles',visual:'poster',description:'A proposed album-art print with the debut era’s stone statue, red roses and moonlit ruins.'},
- {id:'pick',name:'Burgundy Guitar Pick',category:'accessories',label:'Accessories',visual:'pick',description:'A concept guitar pick in deep burgundy with a silver TvT monogram.'},
- {id:'patch',name:'Brotherhood Crest Patch',category:'accessories',label:'Accessories',visual:'patch',description:'A proposed circular patch featuring the official burgundy and silver crest.'}
+ {id:'tee',name:'Silver Wings T-shirt',category:'apparel',label:'Apparel',visual:'tee',description:'A black T-shirt design featuring the silver TvT winged emblem. The design follows the formal, monochrome side of the band’s identity.'},
+ {id:'poster',name:'Beautiful Chaos Art Print',category:'collectibles',label:'Collectibles',visual:'poster',description:'An album-art print design with the debut era’s stone statue, red roses and moonlit ruins.'},
+ {id:'pick',name:'Burgundy Guitar Pick',category:'accessories',label:'Accessories',visual:'pick',description:'A guitar pick design in deep burgundy with a silver TvT monogram.'},
+ {id:'patch',name:'Brotherhood Crest Patch',category:'accessories',label:'Accessories',visual:'patch',description:'A circular patch design featuring the official burgundy and silver crest.'}
 ];
 let saved = new Set();try{const data=JSON.parse(localStorage.getItem('tvt-saved')||'[]');if(Array.isArray(data))saved=new Set(data.filter(id=>products.some(p=>p.id===id)))}catch{}
 let filter='all',savedOnly=false;
@@ -175,7 +175,7 @@ function renderCatalog(){
  for(const p of visible){
   const a=document.createElement('article');a.className='product';a.append(productVisual(p));
   const heart=document.createElement('button');heart.className='heart'+(saved.has(p.id)?' saved':'');heart.type='button';heart.dataset.save=p.id;heart.textContent=saved.has(p.id)?'♥':'♡';heart.setAttribute('aria-label',(saved.has(p.id)?'Remove from saved: ':'Save ')+p.name);heart.setAttribute('aria-pressed',String(saved.has(p.id)));heart.addEventListener('click',()=>toggleSave(p.id));a.append(heart);
-  const meta=document.createElement('div');meta.className='product-meta';const label=document.createElement('span');label.textContent=p.label+' · Concept';const title=document.createElement('h3');title.textContent=p.name;const button=document.createElement('button');button.type='button';button.textContent='View concept';button.addEventListener('click',()=>openDialog(p.name,'MERCHANDISE CONCEPT',[productVisual(p),p.description,'This is a design preview only. The item is not currently available for purchase.']));meta.append(label,title,button);a.append(meta);catalog.append(a);
+  const meta=document.createElement('div');meta.className='product-meta';const label=document.createElement('span');label.textContent=p.label;const title=document.createElement('h3');title.textContent=p.name;const button=document.createElement('button');button.type='button';button.textContent='View details';button.addEventListener('click',()=>openDialog(p.name,'MERCHANDISE',[productVisual(p),p.description,'Not currently available to purchase.']));meta.append(label,title,button);a.append(meta);catalog.append(a);
  }
 }
 $$('.filters button').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;renderCatalog()}));$('#saved-toggle').addEventListener('click',()=>{savedOnly=!savedOnly;renderCatalog()});renderCatalog();

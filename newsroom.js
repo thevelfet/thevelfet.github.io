@@ -44,7 +44,7 @@
       const date = element('time','newsroom-date',formatDate(article.publishedOn));
       date.dateTime=article.publishedOn; meta.append(date);
     } else if (formatDate(article.timelineDate)) {
-      const date=element('time','newsroom-date',formatDate(article.timelineDate)+' · Band timeline');
+      const date=element('time','newsroom-date',formatDate(article.timelineDate)+' · Release chronology');
       date.dateTime=article.timelineDate; meta.append(date);
     }
     return meta;
@@ -164,7 +164,6 @@
     if(localAsset(article.cover)) articleRoot.append(artwork(article,true));
     const body=element('div','news-reader-body');
     for(const paragraph of article.body) body.append(element('p','',paragraph));
-    if(article.timelineDate) body.append(element('p','micro','The release date belongs to the fictional band timeline.'));
     if(article.link && validLink(article.link.href) && typeof article.link.label==='string') {
       const link=element('a','button primary',article.link.label);link.href=article.link.href;body.append(link);
     }

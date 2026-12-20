@@ -216,10 +216,10 @@
       "lon": -80.579,
       "ticketStatus": "no-listing",
       "fictional": true,
-      "stageRole": "Supporting festival act",
+      "stageRole": "Festival archive reference",
       "venueUrl": "https://www.am-media.net/press_releases/2017/05-11-17-CR.html",
       "venueLinkLabel": "Festival archive",
-      "venueNote": "Historical festival press release; not a THE VELFET ticket page.",
+      "venueNote": "Historical festival press release.",
       "ticketPath": "tickets/index.html?event=carolina-rebellion"
     },
     {
@@ -437,7 +437,7 @@
     {
       "year": 2013,
       "title": "First live performance",
-      "description": "Debut as an opening act with five songs. Exact date, venue and supporting bill have not been established in the band timeline."
+      "description": "Opening-act debut in the project chronology, with five songs. Exact date, venue and supporting bill remain unspecified."
     }
   ],
   "timelineDate": "2016-12-20"

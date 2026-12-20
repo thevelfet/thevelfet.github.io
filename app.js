@@ -149,13 +149,6 @@ function openDialog(title,category,content){
 $('.dialog-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{document.body.style.overflow='';lastFocus?.focus({preventScroll:true});});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
-const news={
- album:['Beautiful Chaos is here.','MUSIC · ALBUM',['The first THE VELFET album brings 11 tracks together, including a bonus alternate version of TiMe. The record moves between powerful hard rock, expressive melodies and progressive instrumental elements.','The album release belongs to the fictional band timeline of 18 December 2012. The project artwork and full tracklist are available in the Music section. Visit the official Suno artist profile in the Music section to listen to the releases.']],
- community:['Welcome to TvT Brotherhood.','COMMUNITY',['TvT Brotherhood is our global fan community. It brings together music discussion, fan art, official announcements, and regional spaces such as Brotherhood Indonesia.','Join the community using the official Discord link in the Brotherhood section.']],
- identity:['The silver wings of TvT.','IDENTITY',['Burgundy red and silver define the visual identity of THE VELFET. The emblem brings together a winged shield, the TvT monogram and a knot that represents the bond of the Brotherhood.','The floral symbol and crossed-fingers greeting represent beauty and connection. The signature stage look is formal clothing in white for the vocalist and black for the other members.']]
-};
-$$('[data-news]').forEach(b=>b.addEventListener('click',()=>{const [t,c,p]=news[b.dataset.news];openDialog(t,c,p)}));
-
 const products=[
  {id:'tee',name:'Silver Wings T-shirt',category:'apparel',label:'Apparel',visual:'tee',description:'A proposed black T-shirt featuring the silver TvT winged emblem. The design follows the formal, monochrome side of the band’s identity.'},
  {id:'poster',name:'Beautiful Chaos Art Print',category:'collectibles',label:'Collectibles',visual:'poster',description:'A proposed album-art print with the debut era’s stone statue, red roses and moonlit ruins.'},

@@ -7,9 +7,10 @@
 <meta name="theme-color" content="#100d0e">
 <title>THE VELFET | Official Website</title>
 <link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="styles.css?v=castfinal">
+<link rel="stylesheet" href="styles.css?v=news10">
 <script src="music-data.js?v=castfinal" defer></script>
-<script src="app.js?v=castfinal" defer></script>
+<script src="app.js?v=news10" defer></script>
+<script src="newsroom.js?v=news10" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -124,16 +125,18 @@
  </div>
 </section>
 
-<section id="news" class="section news">
+<section id="news" class="section news newsroom">
  <div class="wrap">
-  <div class="heading"><div><p class="eyebrow">FROM THE VELFET</p><h2>Latest news.</h2></div><p>Release updates, community announcements and the band's story, all in one place.</p></div>
-  <div class="news-grid">
-   <article class="news-feature"><img src="assets/beautiful-chaos.webp" alt="" loading="lazy"><div><span class="eyebrow">MUSIC · ALBUM</span><h3>Beautiful Chaos is here.</h3><p>The debut album brings together 11 original tracks, including “IF That Were Us” and “Written in Stone”.</p><button class="text-link" data-news="album">Read announcement</button></div></article>
-   <div class="news-stack">
-    <article><span class="eyebrow">COMMUNITY</span><h3>Welcome to TvT Brotherhood.</h3><p>A home for fans, music discussions and community updates.</p><button class="text-link" data-news="community">Read announcement</button></article>
-    <article><span class="eyebrow">IDENTITY</span><h3>The silver wings of TvT.</h3><p>Our crest, burgundy and silver, and the symbol of a lasting bond.</p><button class="text-link" data-news="identity">Read announcement</button></article>
-   </div>
+  <div class="heading newsroom-heading"><div><p class="eyebrow">THE VELFET</p><h2>Newsroom.</h2></div><p>Official project announcements, music releases, the band and the Brotherhood.</p></div>
+  <div id="news-featured" class="newsroom-featured" aria-label="Featured news"></div>
+  <div id="news-archive" class="newsroom-archive">
+   <div class="newsroom-archive-heading"><h3>All news</h3><label class="newsroom-search"><span class="sr-only">Search news</span><input type="search" id="news-search" placeholder="Search news…" autocomplete="off"></label></div>
+   <div id="news-categories" class="newsroom-filters" role="group" aria-label="Filter news by category"></div>
+   <p class="newsroom-results" id="news-results" role="status" aria-live="polite">Loading articles…</p>
+   <div class="newsroom-grid" id="news-list"></div>
+   <div class="newsroom-more"><button class="button outline" type="button" id="news-more" hidden>Load more articles</button></div>
   </div>
+  <noscript><p>Enable JavaScript to read the Newsroom. You can still explore the band's <a href="https://suno.com/@thevft">music</a> and <a href="https://discord.gg/BJ2TeWMTJ">community</a>.</p></noscript>
  </div>
 </section>
 

@@ -139,16 +139,6 @@ const $$ = (s, scope=document) => [...scope.querySelectorAll(s)];
  $$('.music-filters button').forEach(button=>button.addEventListener('click',()=>{mode=button.dataset.musicFilter;selected=visibleTracks()[0]?.id||null;renderTracks()}));
  fillAlbum();renderTracks();
 })();
-const members = [
- ['Zarek','Lead Guitar','Melodic solos and technical lead passages.'],
- ['Kairo','Rhythm Guitar','Riffs, chord progressions and the foundation of the guitar sound.'],
- ['Drax','Bass','Low-end weight, groove and rhythmic support.'],
- ['Riven','Drums','Dynamic live drums, fills and driving rhythms.'],
- ['Kaizen','Keys / Multi-instrumentalist','Atmosphere, keyboard textures and arrangement support.']
-];
-for(const [name,role,bio] of members){
- const a=document.createElement('article');a.className='member';const mon=document.createElement('div');mon.className='member-monogram';mon.setAttribute('aria-hidden','true');mon.textContent=name[0];const body=document.createElement('div');const r=document.createElement('div');r.className='role';r.textContent=role;const h=document.createElement('h3');h.textContent=name;const p=document.createElement('p');p.textContent=bio;body.append(r,h,p);a.append(mon,body);$('#member-list').append(a);
-}
 const dialog=$('#dialog'), dialogContent=$('#dialog-content');
 let lastFocus;
 function openDialog(title,category,content){

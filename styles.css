@@ -68,3 +68,23 @@ dialog{color:var(--text);background:#21181d;border:1px solid #89566b;width:min(9
 @media(max-width:1120px){.discography-layout{gap:28px;grid-template-columns:minmax(210px,300px) minmax(0,1fr)}.featured-track{padding:12px;}}
 @media(max-width:800px){.discography-heading{align-items:start;}.discography-layout{grid-template-columns:1fr;gap:28px;}.discography-cover{max-width:none !important;}.discography-cover .album-cover{max-width:360px;}.featured-tracks{grid-template-columns:repeat(3,minmax(0,1fr))}.album-chooser{margin:0 0 20px;}}
 @media(max-width:480px){.featured-tracks{grid-template-columns:1fr;gap:7px;}.featured-track{min-height:0;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;padding:12px;}.featured-track-theme{text-align:right;}.music-content .track-panel{padding:15px 13px;}.music-track-main{gap:8px;padding-left:5px;}.music-track-row{grid-template-columns:minmax(0,1fr) 42px;}.music-track-details{padding-left:34px;}.music-filters button{padding:7px 8px;font-size:.8rem;}.album-chooser{flex-direction:column;align-items:stretch;}}
+
+/* The six: permanent equal-size founder profiles, independent of JS. */
+.band-group{position:relative;margin:0 0 32px;border:1px solid #514047;background:#1a1316;overflow:hidden}
+.band-group>img{width:100%;height:auto;aspect-ratio:1670/941;object-fit:contain;object-position:center}
+.band-group figcaption{display:flex;justify-content:space-between;align-items:end;gap:24px;padding:25px 30px;border-top:1px solid #65424d;background:linear-gradient(110deg,#21151a,#171315)}
+.band-group figcaption h3{font-size:clamp(1.8rem,3.4vw,2.75rem);letter-spacing:-.035em}
+.band-group figcaption p{color:#d2a1ad;margin-top:1px;font-family:var(--serif);font-size:1.2rem;font-style:italic}
+.band-group figcaption>span{font-size:.71rem;letter-spacing:.16em;font-weight:700;white-space:nowrap;color:#c3afb6}
+.band-member-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.band-member-card{display:flex;flex-direction:column;min-width:0;border:1px solid #45343b;background:#1f181c;overflow:hidden;transition:border-color .2s}
+.band-member-card:hover{border-color:#966477}
+.band-member-portrait{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center;background:#24191e}
+.band-member-info{display:flex;flex-direction:column;flex:1;padding:23px 22px 20px;border-top:1px solid #443038}
+.band-member-role{color:#dca4b3;text-transform:uppercase;letter-spacing:.1em;font-weight:700;font-size:.72rem;line-height:1.45;min-height:2.15em}
+.band-member-info h3{font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.15;margin:5px 0 9px}
+.band-member-bio{font-size:.93rem;line-height:1.55;margin-bottom:20px}
+.band-member-founder{align-self:start;display:block;color:#d1c2c7;font-size:.74rem;text-transform:uppercase;letter-spacing:.15em;margin-top:auto;padding-top:11px;border-top:1px solid #63424d}
+.band-concept-note{margin-top:13px}
+@media(max-width:800px){.band-member-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.band-group{margin-bottom:24px}.band-group figcaption{padding:20px;align-items:start;flex-direction:column;gap:10px}.band-member-info{padding:18px 16px}.band-group>img{aspect-ratio:1670/941;object-fit:contain;background:#120e10}}
+@media(max-width:440px){.band-member-grid{gap:10px}.band-member-info{padding:12px 11px 14px}.band-member-role{font-size:.61rem;min-height:2.9em}.band-member-info h3{font-size:1.55rem}.band-member-bio{font-size:.79rem;margin-bottom:14px}.band-member-founder{font-size:.63rem}.band-group figcaption{padding:15px}.band-group figcaption h3{font-size:1.65rem}.band-group figcaption p{font-size:1.05rem}.band-group figcaption>span{font-size:.61rem}}

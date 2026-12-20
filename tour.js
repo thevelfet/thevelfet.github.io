@@ -21,14 +21,12 @@
  const asDate=e=>fmt(e.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
  let events=[], filtered=[], chosen=null, history=[], lastFocus=null;
  const getLink=e=>{const u=new URL(window.location.href);u.searchParams.set('event',e.id);u.hash='tour';return u.href;};
- const ticketPath=e=>'index.html?event='+encodeURIComponent(e.id)+'#tour';
+ const ticketPath=e=>'tickets/index.html?event='+encodeURIComponent(e.id);
  const bindTicket=(b,e)=>{
   b.href=ticketPath(e);
-  b.setAttribute('aria-label','GET TICKETS — '+location(e));
-  b.addEventListener('click',event=>{
-   if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button>0)return;
-   event.preventDefault();openDetails(e);
-  });return b;
+  b.textContent=e.type==='festival'?'EVENT INFO':'GET TICKETS';
+  b.setAttribute('aria-label',(e.type==='festival'?'FESTIVAL INFORMATION — ':'GET DEMO TICKETS — ')+location(e));
+  return b;
  };
  const button=(e,cls='button outline tour-ticket')=>bindTicket(el('a',cls,'GET TICKETS'),e);
  const validVenueLink=value=>{try{return new URL(value).protocol==='https:';}catch{return false;}};
@@ -62,7 +60,7 @@
     field.value=getLink(e);field.focus();field.select();
    }
   });
-  actions.append(copy,back);
+  actions.append(button(e,'button primary tour-ticket'),copy,back);
   dialogContent.append(meta,heading,warning,details,ticketBox,actions,message);
   if(!dialog.open)dialog.showModal();
   $('.tour-dialog-close').focus();
@@ -175,7 +173,7 @@
    if(festival){bindTicket($('#tour-festival-ticket'),festival);}
    applyFilters();drawHistory();
    const eventId=new URLSearchParams(window.location.search).get('event');
-   const linked=events.find(e=>e.id===eventId);if(linked)openDetails(linked);
+   const linked=events.find(e=>e.id===eventId);if(linked)window.location.replace(ticketPath(linked));
   }catch(error){
    console.warn('Tour catalog:',error);
    $('#tour-results').textContent='Tour dates are temporarily unavailable.';

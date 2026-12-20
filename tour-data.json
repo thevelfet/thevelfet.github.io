@@ -31,7 +31,7 @@
       "venueUrl": "https://www.thewarfieldtheatre.com/home",
       "venueLinkLabel": "Official venue / event calendar",
       "venueNote": null,
-      "ticketPath": "index.html?event=san-francisco#tour"
+      "ticketPath": "tickets/index.html?event=san-francisco"
     },
     {
       "id": "sacramento",
@@ -52,7 +52,7 @@
       "venueUrl": "https://www.aceofspadessac.com/shows",
       "venueLinkLabel": "Official venue / event calendar",
       "venueNote": null,
-      "ticketPath": "index.html?event=sacramento#tour"
+      "ticketPath": "tickets/index.html?event=sacramento"
     },
     {
       "id": "los-angeles",
@@ -73,7 +73,7 @@
       "venueUrl": "https://www.hollywoodpalladium.com/shows",
       "venueLinkLabel": "Official venue / event calendar",
       "venueNote": null,
-      "ticketPath": "index.html?event=los-angeles#tour"
+      "ticketPath": "tickets/index.html?event=los-angeles"
     },
     {
       "id": "san-diego",
@@ -94,7 +94,7 @@
       "venueUrl": "https://www.somasandiego.com/",
       "venueLinkLabel": "Official venue / event calendar",
       "venueNote": null,
-      "ticketPath": "index.html?event=san-diego#tour"
+      "ticketPath": "tickets/index.html?event=san-diego"
     },
     {
       "id": "phoenix",
@@ -115,7 +115,7 @@
       "venueUrl": "https://www.celebritytheatre.com/",
       "venueLinkLabel": "Official venue / event calendar",
       "venueNote": null,
-      "ticketPath": "index.html?event=phoenix#tour"
+      "ticketPath": "tickets/index.html?event=phoenix"
     },
     {
       "id": "dallas",
@@ -136,7 +136,7 @@
       "venueUrl": "https://southsideballroomdallas.com/events/",
       "venueLinkLabel": "Official venue / event calendar",
       "venueNote": null,
-      "ticketPath": "index.html?event=dallas#tour"
+      "ticketPath": "tickets/index.html?event=dallas"
     },
     {
       "id": "houston",
@@ -157,7 +157,7 @@
       "venueUrl": "https://houston.houseofblues.com/",
       "venueLinkLabel": "Official venue / event calendar",
       "venueNote": null,
-      "ticketPath": "index.html?event=houston#tour"
+      "ticketPath": "tickets/index.html?event=houston"
     },
     {
       "id": "new-orleans",
@@ -178,7 +178,7 @@
       "venueUrl": "https://neworleans.houseofblues.com/shows/rooms/music-hall",
       "venueLinkLabel": "Official venue / event calendar",
       "venueNote": null,
-      "ticketPath": "index.html?event=new-orleans#tour"
+      "ticketPath": "tickets/index.html?event=new-orleans"
     },
     {
       "id": "atlanta",
@@ -199,7 +199,7 @@
       "venueUrl": "https://www.tabernacleatl.com/shows",
       "venueLinkLabel": "Official venue / event calendar",
       "venueNote": null,
-      "ticketPath": "index.html?event=atlanta#tour"
+      "ticketPath": "tickets/index.html?event=atlanta"
     },
     {
       "id": "carolina-rebellion",
@@ -220,7 +220,7 @@
       "venueUrl": "https://www.am-media.net/press_releases/2017/05-11-17-CR.html",
       "venueLinkLabel": "Festival archive",
       "venueNote": "Historical festival press release; not a THE VELFET ticket page.",
-      "ticketPath": "index.html?event=carolina-rebellion#tour"
+      "ticketPath": "tickets/index.html?event=carolina-rebellion"
     },
     {
       "id": "washington-dc",
@@ -241,7 +241,7 @@
       "venueUrl": "https://www.livenation.com/venue/KovZpZA7knFA/9-30-club-events",
       "venueLinkLabel": "Official venue / event calendar",
       "venueNote": null,
-      "ticketPath": "index.html?event=washington-dc#tour"
+      "ticketPath": "tickets/index.html?event=washington-dc"
     },
     {
       "id": "philadelphia",
@@ -262,7 +262,7 @@
       "venueUrl": "https://www.bowerypresents.com/franklin-music-hall/",
       "venueLinkLabel": "Official venue / event calendar",
       "venueNote": "Now known as Franklin Music Hall.",
-      "ticketPath": "index.html?event=philadelphia#tour"
+      "ticketPath": "tickets/index.html?event=philadelphia"
     },
     {
       "id": "new-york",
@@ -283,7 +283,7 @@
       "venueUrl": "https://bowerypresents.com/terminal-5/",
       "venueLinkLabel": "Official venue / event calendar",
       "venueNote": null,
-      "ticketPath": "index.html?event=new-york#tour"
+      "ticketPath": "tickets/index.html?event=new-york"
     },
     {
       "id": "boston",
@@ -304,7 +304,7 @@
       "venueUrl": "https://boston.houseofblues.com/shows",
       "venueLinkLabel": "Official venue / event calendar",
       "venueNote": null,
-      "ticketPath": "index.html?event=boston#tour"
+      "ticketPath": "tickets/index.html?event=boston"
     },
     {
       "id": "montreal",
@@ -325,7 +325,7 @@
       "venueUrl": "https://mtelus.com/en/events",
       "venueLinkLabel": "Official venue / event calendar",
       "venueNote": "Renamed MTELUS in September 2017.",
-      "ticketPath": "index.html?event=montreal#tour"
+      "ticketPath": "tickets/index.html?event=montreal"
     },
     {
       "id": "toronto",
@@ -346,7 +346,7 @@
       "venueUrl": "https://www.thedanforth.com/shows",
       "venueLinkLabel": "Official venue / event calendar",
       "venueNote": null,
-      "ticketPath": "index.html?event=toronto#tour"
+      "ticketPath": "tickets/index.html?event=toronto"
     },
     {
       "id": "detroit",
@@ -367,7 +367,7 @@
       "venueUrl": "https://www.thefillmoredetroit.com/shows",
       "venueLinkLabel": "Official venue / event calendar",
       "venueNote": null,
-      "ticketPath": "index.html?event=detroit#tour"
+      "ticketPath": "tickets/index.html?event=detroit"
     },
     {
       "id": "chicago",
@@ -388,7 +388,7 @@
       "venueUrl": "https://www.jamusa.com/venues/detail/riviera-theatre",
       "venueLinkLabel": "Official venue / event calendar",
       "venueNote": null,
-      "ticketPath": "index.html?event=chicago#tour"
+      "ticketPath": "tickets/index.html?event=chicago"
     },
     {
       "id": "denver",
@@ -409,7 +409,7 @@
       "venueUrl": "https://ogdentheatre.com/calendar/",
       "venueLinkLabel": "Official venue / event calendar",
       "venueNote": null,
-      "ticketPath": "index.html?event=denver#tour"
+      "ticketPath": "tickets/index.html?event=denver"
     },
     {
       "id": "las-vegas",
@@ -430,7 +430,7 @@
       "venueUrl": "https://lasvegas.brooklynbowl.com/shows",
       "venueLinkLabel": "Official venue / event calendar",
       "venueNote": null,
-      "ticketPath": "index.html?event=las-vegas#tour"
+      "ticketPath": "tickets/index.html?event=las-vegas"
     }
   ],
   "history": [

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "mode": "demo",
+  "currency": "USD",
+  "maxTicketsPerOrder": 6,
+  "launchDate": "2016-12-20",
+  "categories": [
+    {"id":"ga","title":"General Admission","description":"Standard admission · Standing floor concept","unitPriceCents":4500,"sampleCapacity":1200},
+    {"id":"vip","title":"VIP Experience","description":"Priority entry · Collectible tour merchandise concept","unitPriceCents":12000,"sampleCapacity":150}
+  ]
+}

@@ -17,7 +17,7 @@
  const countryName=e=>e.country==='CA'?'Canada':'USA';
  const location=e=>e.city+', '+e.regionCode;
  const typeLabel=e=>e.type==='festival'?'Festival appearance':'Headline show';
- const statusLabel=e=>({'no-listing':'Ticket information','coming-soon':'Coming soon (storyline)','on-sale':'On sale (lore)','sold-out':'Sold out (lore)','cancelled':'Cancelled (lore)'})[e.ticketStatus]||'To be announced';
+ const statusLabel=e=>({'no-listing':'Festival organizer','coming-soon':'COMING SOON','on-sale':'AVAILABLE','sold-out':'SOLD OUT','cancelled':'Cancelled'})[e.ticketStatus]||'To be announced';
  const asDate=e=>fmt(e.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
  let events=[], filtered=[], chosen=null, history=[], lastFocus=null;
  const getLink=e=>{const u=new URL(window.location.href);u.searchParams.set('event',e.id);u.hash='tour';return u.href;};
@@ -38,9 +38,9 @@
   lastFocus=document.activeElement; dialogContent.replaceChildren();
   const heading=el('h2','tour-dialog-title',location(e));heading.id='tour-dialog-title';
   const meta=el('p','eyebrow',e.title.toUpperCase());
-  const warning=el('p','tour-ticket-notice','Virtual band tour concept · No actual event booking or ticket listing.');
+  const warning=el('p','tour-ticket-notice','2016–2017 story timeline · No actual THE VELFET tickets are offered.');
   const details=el('dl','tour-detail-grid');
-  details.append(pair('Date',asDate(e)),pair('Country',countryName(e)),pair('Venue',e.venue||'To be announced'),pair('Performance',e.stageRole||typeLabel(e)),pair('Event type',typeLabel(e)),pair('Ticket status',statusLabel(e)));
+  details.append(pair('Date',asDate(e)),pair('Country',countryName(e)),pair('Venue',e.venue||'To be announced'),pair('Performance',e.stageRole||typeLabel(e)),pair('Event type',typeLabel(e)),pair('Timeline ticket status',statusLabel(e)));
   const ticketBox=el('div','tour-ticket-box');
   ticketBox.append(el('h3','','Ticket information'),el('p','',e.type==='festival'?'View the historical festival archive for information about Carolina Rebellion. The archive does not list a real THE VELFET appearance.':'Visit the venue’s official website or current event calendar for information about the location. There is no listing for this THE VELFET date.'));
   if(e.venueNote)ticketBox.append(el('p','micro',e.venueNote));
@@ -77,7 +77,7 @@
   const info=el('div','tour-date-info');
   info.append(el('h4','',location(e)),el('p','tour-date-sub',e.type==='festival'?e.title:e.region+', '+countryName(e)),el('p','micro',e.venue||'Venue TBA'));
   const tag=el('div','tour-date-type');
-  tag.append(el('span','tour-type-label',typeLabel(e)),el('span','tour-ticket-status',statusLabel(e)));
+  tag.append(el('span','tour-type-label',typeLabel(e)),el('span','tour-ticket-status status-'+e.ticketStatus,statusLabel(e)));
   row.append(date,info,tag,button(e)); return row;
  }
  function drawList(){

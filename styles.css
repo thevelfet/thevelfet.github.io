@@ -253,3 +253,5 @@ dialog{color:var(--text);background:#21181d;border:1px solid #89566b;width:min(9
 .tour-venue-link{margin-top:10px;width:fit-content;max-width:100%;white-space:normal;text-align:center}
 .tour-date-info .micro{font-size:.82rem;color:#cbb8c2;line-height:1.4}
 .tour-ticket{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+
+.tour-ticket-status.status-on-sale{color:#8ed3a2}.tour-ticket-status.status-sold-out{color:#e99a9a}.tour-ticket-status.status-coming-soon{color:#e6c38a}

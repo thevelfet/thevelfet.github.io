@@ -1,0 +1,89 @@
+/* Bright turquoise and marble white. Retain dark sections as contrast. */
+@font-face{font-family:"Echo Display";src:url("tickets/fonts/BarlowCondensed_700Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+:root{--bg:#f9fafa;--paper:#fff;--panel:#fff;--text:#151c1d;--muted:#4b5b5d;--accent:#008c80;--wine:#006c64;--line:#b9d0ce;--border:#dce6e5;--turquoise:#00c4b3;--display:"Echo Display","Arial Narrow",sans-serif}
+body{background:var(--bg)}
+.header,.sub-header{background:#fff;border-color:#dce6e5}
+.brand{gap:9px;min-width:0}
+.brand img,.sub-header .brand img,.tour-festival-feature>img,.footer-crest{filter:none;mix-blend-mode:normal;object-fit:contain}
+.brand img,.sub-header .brand img{width:46px;height:46px;flex-shrink:0}
+.brand>span,.sub-header .brand>span{font-family:var(--display);font-size:clamp(1rem,1.48vw,1.35rem);letter-spacing:.025em;max-width:225px;line-height:1}
+.brand small{font-family:var(--sans);font-size:.58rem;letter-spacing:.13em;color:#4c6663;margin-top:5px}
+.topline{background:#00b9a8;color:#092e2b;letter-spacing:.14em}
+.topline-separator{background:#164f49}
+.header nav{gap:clamp(12px,1.5vw,24px)}
+.header nav a{font-weight:700;color:#344847;line-height:1.2}
+.header nav a.active,.header nav a:hover{color:#006e64;border-bottom-color:#00b9a8}
+.header-cta{border-color:#00a799;color:#005d56}
+.header-cta:hover{background:#006b62;color:white}
+h2,.shop-hero h1,.brother-hero h1,.tour-hero-copy h3,.emblem-copy h3{font-family:var(--display);font-weight:700;letter-spacing:-.012em;line-height:.97}
+h2{font-size:clamp(3rem,6.5vw,5.4rem)}
+h2 em,.shop-hero h1 em,.brother-hero h1 em{font-family:var(--display);font-style:normal;color:#00796f}
+.primary{background:#00c4b3;border-color:#00c4b3;color:#082b29}
+.primary:hover{background:#007e72;border-color:#007e72;color:#fff}
+.outline{border-color:#8ab7b1;color:#00675f}
+.outline:hover{background:#e0f7f4;border-color:#00a99a;color:#004c46}
+.eyebrow{color:#00766c}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline-color:#00aca0}
+.hero{min-height:0;position:relative;overflow:hidden;background:#101817;color:#fff;border:0;isolation:isolate}
+.hero-group-photo{width:100%;height:clamp(535px,54vw,780px);object-fit:cover;object-position:center 19%;display:block}
+.hero:after{z-index:0;inset:0;background:linear-gradient(180deg,transparent 28%,rgba(6,17,17,.1) 45%,rgba(6,17,17,.91) 92%,#091615 100%);opacity:1}
+.hero-inner{min-height:0;position:absolute;bottom:0;left:0;right:0;display:flex;align-items:end;justify-content:space-between;gap:34px;z-index:2;padding-top:0;padding-bottom:clamp(24px,4vw,56px);width:100%}
+.hero-copy{max-width:790px}
+.hero-copy .eyebrow{color:#65ffeb;font-size:clamp(.65rem,1vw,.82rem);letter-spacing:.17em;margin-bottom:12px}
+.hero h1{font-family:var(--display);font-size:clamp(4rem,7.6vw,8.6rem);font-weight:700;letter-spacing:-.01em;line-height:.83;color:#fff;margin:0;text-shadow:0 3px 30px #07100f88}
+.hero h1 em{font-family:var(--display);font-weight:700;font-style:normal;color:#04ddc9;letter-spacing:-.01em;margin-top:.07em}
+.hero-description{max-width:580px;color:#effaf9;margin:19px 0 21px;font-size:.94rem}
+.hero .outline{color:#fff;border-color:#b4d5d3;background:#0d24234d}
+.hero .outline:hover{background:#004d46}
+.hero-record{flex:0 0 clamp(130px,15vw,205px);background:#fff;color:#10201e;border:1px solid #b8ded8;box-shadow:0 4px 22px #0005}
+.hero-record img{aspect-ratio:1;object-fit:cover;width:100%}
+.hero-record div{padding:9px 12px;display:grid;gap:2px}
+.hero-record strong{font-family:var(--display);font-size:1.15rem;line-height:1}
+.hero-record span{font-size:.73rem;color:#4b6763}
+.manifesto{background:#fff;border-bottom-color:#d5e5e3}
+.manifesto p{font-family:var(--display);font-size:clamp(1.4rem,2.6vw,2rem);letter-spacing:.03em}
+.manifesto em{font-style:normal;font-weight:700;color:#00887c}
+.music,.media,.band,.newsroom,.merch{background:#f9fafa}
+.band-group figcaption{background:#fff}
+.band-member-card{border-color:#dbe6e5;box-shadow:none;background:#fff}
+.band-member-card:hover{border-color:#00b9a8}
+.band-member-info h3{font-family:var(--display);font-size:2rem}
+.band-member-role{color:#006e65}
+.band-member-founder{color:#355b58}
+.newsroom-card,.newsroom-featured{border-color:#bed8d4}
+.tour-hero-photo{background:#102322}
+.echo-nation{background:#072b29;border-color:#0a514a;color:#fff}
+.echo-nation .eyebrow{color:#62f7e6}
+.echo-nation h2{color:#fff;letter-spacing:.015em}
+.echo-nation .primary{background:#00c4b3;color:#082b29;border-color:#00c4b3}
+.echo-nation .primary:hover{background:#72eee2;color:#06201e}
+.community-art{background:#fff;border:0;box-shadow:none;max-width:370px}
+.community-art img{width:100%;height:auto;object-fit:contain;filter:none}
+.community-motto{color:#6ef4e4}
+.community-links span{color:#daefed}
+.emblem-showcase,.emblem-showcase-art{background:#fff}
+.emblem-showcase-art img{filter:none}
+.gallery-item>span{font-family:var(--display)}
+.gallery-item img{object-fit:cover}
+.gallery-item:nth-child(2) img{object-fit:contain;background:#fff}
+.footer-crest{background:#fff;padding:4px;width:78px;height:78px;object-fit:contain}
+footer{background:#111d1c}
+.footer-label{color:#78e4d9}
+.footer-main h3{font-family:var(--display);letter-spacing:.025em}
+.sub-footer{background:#111d1c}
+.brother-hero{background:linear-gradient(90deg,#fffffff7,#ffffffb0),url("assets/marble-angel-background.png") center/cover}
+.brother-hero-inner>img{box-shadow:none;border:1px solid #bfe5e0}
+.shop-hero{background:#fff}
+.shop-hero>img{object-fit:cover}
+.store-card{background:#fff}
+.chapter-plans{margin-top:24px}
+.chapter-plans p{margin:7px 0 13px}
+.chapter-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;list-style:none;padding:0}
+.chapter-list li{border:1px solid var(--border);background:#fff;padding:10px 12px;font-size:.82rem;color:#345853;font-weight:700}
+@media(max-width:1100px){.header-cta{display:none}.brand>span{font-size:1.18rem;max-width:200px}}
+@media(max-width:800px){.header{height:66px}.header nav{top:66px;background:#fff;border-color:#b7d8d4}.header nav a{border-color:#dce6e5}.menu-toggle{border-color:#7dbab3}.menu-toggle span{background:#00665e}.hero-group-photo{height:auto;aspect-ratio:1672/941;object-fit:contain;object-position:center}.hero:after{display:none}.hero-inner{position:relative;min-height:0;padding-block:24px 30px;align-items:start;gap:16px}.hero h1{font-size:clamp(3.2rem,8.9vw,5.5rem)}.hero-record{display:none}.hero-copy{width:100%}.hero-description{margin:15px 0 20px}.hero-copy .eyebrow{font-size:.64rem;letter-spacing:.1em}.brand>span,.sub-header .brand>span{font-size:1.15rem;max-width:200px}.section{padding:58px 0}}
+@media(max-width:420px){.hero h1{font-size:clamp(2.9rem,10.5vw,4.1rem)}.hero-copy .actions .button{flex:1}.brand img,.sub-header .brand img{width:42px;height:42px}.brand>span,.sub-header .brand>span{font-size:1.05rem;max-width:170px}.manifesto p{font-size:1.4rem}.sub-header .sub-cta{font-size:.7rem}.sub-nav{gap:10px}.footer-main h3{font-size:1.35rem}}
+.band-group>img{aspect-ratio:3/2;background:#111d1c}
+.newsroom-emblem-art{background:#fff}
+.newsroom-emblem-art img{object-fit:contain;padding:18px}
+.shop-hero h1 em,.brother-hero h1 em{font-weight:700}

@@ -1,5 +1,5 @@
 /*
- * THE VELFET — Discography catalog
+ * LEAVE NOTHING BUT ECHOES — Discography catalog
  *
  * Add future albums to this array. Give each album and each track a unique,
  * permanent id. Put cover artwork in assets/. Release dates are in the
@@ -7,14 +7,14 @@
  * A track can have an optional duration ("4:25") and featured: true.
  * This site uses one artist-profile link, not individual song URLs.
  */
-window.TVT_DISCOGRAPHY = [
+window.LNBE_DISCOGRAPHY = [
   {
     id: 'beautiful-chaos',
     title: 'Beautiful Chaos',
     releaseDate: '2012-12-18',
     type: 'Debut studio album',
-    cover: 'assets/beautiful-chaos.webp',
-    coverAlt: 'Beautiful Chaos album artwork: a stone statue, red roses and moonlit ruins',
+    cover: 'assets/beautiful-chaos.png',
+    coverAlt: 'Beautiful Chaos album artwork: a cracked white marble angel',
     genres: ['Hard Rock', 'Heavy Metal', 'Progressive Metal', 'Rock Ballad'],
     description: 'The debut era brings powerful rock and expressive melodies together: love, longing, resilience, nostalgia and the passage of time. Ten original tracks and an alternate version of TiMe close the record.',
     tracks: [

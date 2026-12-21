@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-const S=window.TVT_SHOP,{el,button,link,frame,stampHeart}=window.TVT_UI;
+const S=window.LNBE_SHOP,{el,button,link,frame,stampHeart}=window.LNBE_UI;
 const catalog=document.getElementById('catalog'),savedCount=document.getElementById('saved-count'),savedToggle=document.getElementById('saved-toggle'),filterButtons=[...document.querySelectorAll('#merch .filters button')];
 let filter='all',savedOnly=false,saved=S.savedIds(),toastTimer;
 const featured=['tee','deathwing-tee','brotherhood-hoodie','ascension-tee'];

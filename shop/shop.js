@@ -1,6 +1,6 @@
 (function(){
 'use strict';
-const S=window.TVT_SHOP,U=window.TVT_UI,{el,button,link,frame,empty,card,stampHeart}=U;
+const S=window.LNBE_SHOP,U=window.LNBE_UI,{el,button,link,frame,empty,card,stampHeart}=U;
 const $=id=>document.getElementById(id);
 let saved=S.savedIds(),bag=S.cart(),history=S.orders(),view='catalog',active=null,timer,returnFocus=null;
 function status(message){const node=$('store-status');node.textContent=message;node.classList.add('visible');clearTimeout(timer);timer=setTimeout(()=>node.classList.remove('visible'),4200);}
@@ -84,7 +84,7 @@ function review(){
  const label=el('label','review-checkbox'),check=el('input');check.type='checkbox';label.append(check,el('span','','I understand this is only an order preview.'));
  const confirm=button('Save order preview','button primary',()=>{
    if(!check.checked)return;
-   const ref='TVT-P-'+(typeof crypto.randomUUID==='function'?crypto.randomUUID().replaceAll('-','').slice(0,12):Date.now().toString(36)+Math.random().toString(36).slice(2,7)).toUpperCase();
+   const ref='LNBE-P-'+(typeof crypto.randomUUID==='function'?crypto.randomUUID().replaceAll('-','').slice(0,12):Date.now().toString(36)+Math.random().toString(36).slice(2,7)).toUpperCase();
    const order={ref,date:new Date().toISOString(),lines:selected};
    const next=[order,...history].slice(0,20);
    if(!S.write(S.KEYS.orders,next)){notice.textContent='Preview could not be saved. Your bag has not been changed.';return;}
@@ -93,7 +93,7 @@ function review(){
  root.replaceChildren(title,notice,reviewList(selected),sumRow('Sample subtotal',S.money(S.total(selected))),sumRow('Payment due','$0.00','sum-total'),label,confirm);openDialog('review-dialog');
 }
 function renderOrders(){const root=$('order-content');root.replaceChildren();if(!history.length){root.append(empty('No saved order previews.','Create a preview from your bag to see it here.',link('Explore catalog','button primary','#catalog')));return;}
- for(const order of history){const a=el('article','order-card'),head=el('div','order-head'),info=el('div');info.append(el('p','store-collection','SAVED PREVIEW'),el('h3','',order.ref),el('p','',new Date(order.date).toLocaleString('en-US')+' · '+S.count(order.lines)+' items'));head.append(info,el('strong','',S.money(S.total(order.lines))+' sample total'));const details=el('details');details.append(el('summary','','View preview items'),reviewList(order.lines),el('p','','Payment due: $0.00 · No order placed.'));a.append(head,details);root.append(a);}
+ for(const order of history){const a=el('article','order-card'),head=el('div','order-head'),info=el('div');info.append(el('p','store-collection','SAVED PREVIEW'),el('h3','',order.ref.replace(/^TVT-P-/,'LNBE-P-')),el('p','',new Date(order.date).toLocaleString('en-US')+' · '+S.count(order.lines)+' items'));head.append(info,el('strong','',S.money(S.total(order.lines))+' sample total'));const details=el('details');details.append(el('summary','','View preview items'),reviewList(order.lines),el('p','','Payment due: $0.00 · No order placed.'));a.append(head,details);root.append(a);}
 }
 window.addEventListener('storage',e=>{if([S.KEYS.saved,S.KEYS.cart,S.KEYS.orders].includes(e.key)){saved=S.savedIds();bag=S.cart();history=S.orders();if($('review-dialog').open){closeDialog('review-dialog');status('Your bag changed in another tab. Review it again.');}counts();showView(view);}});
 showView(location.hash.slice(1));const product=S.byId(query.get('product'));if(product)openProduct(product);

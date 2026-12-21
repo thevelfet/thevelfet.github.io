@@ -3,7 +3,7 @@ const $ = (s, scope=document) => scope.querySelector(s);
 const $$ = (s, scope=document) => [...scope.querySelectorAll(s)];
 // Music catalog: independent of merchandise saves and the rest of the site.
 (function setupDiscography(){
- const albums = Array.isArray(window.TVT_DISCOGRAPHY) ? window.TVT_DISCOGRAPHY : [];
+ const albums = Array.isArray(window.LNBE_DISCOGRAPHY) ? window.LNBE_DISCOGRAPHY : [];
  const list = $('#track-list'), search = $('#track-search'), chooser = $('#album-chooser'), select = $('#album-select');
  if (!albums.length) {
   list.textContent = 'The music catalog is temporarily unavailable.';

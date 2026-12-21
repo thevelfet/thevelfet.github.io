@@ -1,8 +1,8 @@
-/* THE VELFET — local, non-transactional ticketing demonstration. */
+/* LEAVE NOTHING BUT ECHOES — local, non-transactional ticketing demonstration. */
 (() => {
 'use strict';
 const $=id=>document.getElementById(id);
-const main=$('ticket-main'), emblem='../assets/tvt-ticket-emblem.png';
+const main=$('ticket-main'), emblem='../assets/echo-sigil.png';
 const E=(tag,cls,content)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(content!==undefined)n.textContent=content;return n;};
 const A=(label,href,cls='btn btn-outline')=>{const n=E('a',cls,label);n.href=href;return n;};
 const B=(label,fn,cls='btn')=>{const n=E('button',cls,label);n.type='button';n.addEventListener('click',fn);return n;};
@@ -27,7 +27,7 @@ const totalQty=q=>config.categories.reduce((n,c)=>n+(q[c.id]||0),0);
 const sampleTotal=q=>config.categories.reduce((n,c)=>n+(q[c.id]||0)*c.unitPriceCents,0);
 const remaining=(event,c)=>Math.max(0,c.sampleCapacity-orders.filter(o=>o.eventId===event.id).reduce((n,o)=>n+(o.qty[c.id]||0),0));
 const validQty=q=>q&&typeof q==='object'&&config.categories.every(c=>Number.isInteger(q[c.id])&&q[c.id]>=0&&q[c.id]<=config.maxTicketsPerOrder)&&totalQty(q)>0&&totalQty(q)<=config.maxTicketsPerOrder;
-function validOrder(o){return o&&typeof o.id==='string'&&/^DEMO-TVT-[A-F0-9]{12}$/.test(o.id)&&find(o.eventId)&&!festival(find(o.eventId))&&validQty(o.qty)&&Number.isInteger(o.total)&&o.total>=0;}
+function validOrder(o){return o&&typeof o.id==='string'&&/^DEMO-(?:LNBE|TVT)-[A-F0-9]{12}$/.test(o.id)&&find(o.eventId)&&!festival(find(o.eventId))&&validQty(o.qty)&&Number.isInteger(o.total)&&o.total>=0;}
 function readOrders(){try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v.filter(validOrder):[];}catch{storageOK=false;return [];}}
 function saveOrders(){try{localStorage.setItem(KEY,JSON.stringify(orders));}catch{storageOK=false;}}
 function nav(view){const ordersTab=view==='orders'||view==='order';for(const [id,on] of [['nav-events',!ordersTab],['nav-orders',ordersTab]]){const n=$(id);if(on)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');}const count=$('order-count');count.textContent=orders.length;count.hidden=!orders.length;}
@@ -50,8 +50,8 @@ function home(){
  const hero=E('section','hero'),grid=E('div','shell hero-grid'),copy=E('div','hero-copy');
  const title=append(E('h1','','THE ASCENSION'),E('span','','NORTH AMERICAN TOUR 2017'));
  const meta=append(E('div','hero-meta'),metaItem(events.length,'TOUR DATES'),metaItem(new Set(events.map(e=>e.country)).size,'COUNTRIES'),metaItem(events.filter(festival).length,'FESTIVAL'));
- append(copy,E('p','eyebrow','THE VELFET / TICKETING'),title,E('p','','Explore the North American tour itinerary, select a ticket category and review your order.'),meta,A('EXPLORE EVENTS ↓','#events','btn'));
- append(grid,copy,append(E('div','hero-art'),I(emblem,'Winged skull and shield TvT emblem')));hero.append(grid);
+ append(copy,E('p','eyebrow','LEAVE NOTHING BUT ECHOES / TICKETING'),title,E('p','','Explore the North American tour itinerary, select a ticket category and review your order.'),meta,A('EXPLORE EVENTS ↓','#events','btn'));
+ append(grid,copy,append(E('div','hero-art'),I(emblem,'Turquoise Echo Sigil on white')));hero.append(grid);
  const section=E('section','shell section');section.id='events';
  append(section,append(E('div','section-head'),append(E('div'),E('p','eyebrow','APRIL — JUNE 2017'),E('h2','','TOUR DATES')),E('p','','North America · Spring 2017')));
  const toolbar=E('div','toolbar'),sl=E('label','','SEARCH EVENTS'),search=E('input');search.type='search';search.placeholder='City or venue';sl.append(search);
@@ -128,7 +128,7 @@ function renderEvent(e,q=blankQty(),review=false,focus=false){
    if(storageOK)orders=readOrders(); // refresh local sample quota
    if(!validQty(q)||config.categories.some(c=>q[c.id]>remaining(e,c))){error.textContent='Available preview capacity changed. Return to selection and adjust the quantities.';error.hidden=false;return;}
    const bytes=new Uint8Array(6);crypto.getRandomValues(bytes);
-   let id='DEMO-TVT-'+Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+   let id='DEMO-LNBE-'+Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
    if(orders.some(o=>o.id===id)){error.textContent='Please try again.';error.hidden=false;return;}
    const order={id,eventId:e.id,qty:{...q},total:sampleTotal(q)};orders.unshift(order);saveOrders();
    history.replaceState(null,'',orderURL(id));renderOrder(order,true,true);
@@ -146,8 +146,8 @@ function renderOrder(o,fresh=false,focus=false){
  const block=E('div','confirmation');const title=append(E('div','confirm-title'),E('h1','',fresh?'ORDER CREATED':'YOUR TICKET'),E('p','',storageOK?'Your order is saved in this browser.':'Local storage is unavailable. This order may disappear when you reload.'));
  const ticket=E('article','ticket-paper'),body=E('div','ticket-paper-main');const fields=E('div','ticket-info-grid');
  append(fields,ticketField('SCHEDULE',fullDate(e.date)),ticketField('VENUE',e.venue),ticketField('LOCATION',place(e)+', '+country(e)),ticketField('TICKETS',config.categories.filter(c=>o.qty[c.id]).map(c=>c.title+' × '+o.qty[c.id]).join(' / ')),ticketField('TICKET TOTAL',money(o.total)),ticketField('ACTUAL CHARGE','$0.00'));
- append(body,E('span','ticket-mark','TICKETING PREVIEW'),E('h2','','THE ASCENSION TOUR'),E('h3','',place(e)),E('p','','THE VELFET · North American Tour 2017'),fields);
- const stub=append(E('div','ticket-paper-stub'),I('demo-qr.png','Ticketing Preview QR code'),E('strong','','QR PREVIEW'),E('span','serial',o.id.replace('DEMO-TVT-','TVT-PREVIEW-')),E('p','','Preview code'));
+ append(body,E('span','ticket-mark','TICKETING PREVIEW'),E('h2','','THE ASCENSION TOUR'),E('h3','',place(e)),E('p','','LEAVE NOTHING BUT ECHOES · North American Tour 2017'),fields);
+ const stub=append(E('div','ticket-paper-stub'),I('demo-qr.png','Ticketing Preview QR code'),E('strong','','QR PREVIEW'),E('span','serial',o.id.replace(/^DEMO-(?:LNBE|TVT)-/,'LNBE-PREVIEW-')),E('p','','Preview code'));
  append(ticket,body,stub,E('div','ticket-watermark','TICKETING PREVIEW — NOT VALID FOR ADMISSION'));
  append(block,title,ticket,append(E('div','ticket-actions'),B('PRINT TICKET',()=>window.print()),A('MY TICKETS','index.html?view=orders'),A('ALL EVENTS','index.html')));page.append(block);display(page,'order',focus);
 }
@@ -156,7 +156,7 @@ function showOrders(){
  if(!storageOK)page.append(E('p','msg-error','Local storage is unavailable; previous orders may be missing.'));
  if(!orders.length)page.append(empty('No tickets yet','Choose an available headline event to get started.'));
  else{
-  const list=E('div','order-list');for(const o of orders){const e=find(o.eventId);list.append(append(E('article','order-row'),append(E('div'),E('span','order-id',o.id.replace('DEMO-TVT-','TVT-PREVIEW-')),E('h3','',place(e)),E('p','',fullDate(e.date)+' · '+totalQty(o.qty)+' ticket(s) · '+money(o.total)+' total'),E('p','','Actual charge: $0.00')),append(E('div','order-actions'),A('VIEW TICKET',orderURL(o.id),'btn btn-small'))));}page.append(list);
+  const list=E('div','order-list');for(const o of orders){const e=find(o.eventId);list.append(append(E('article','order-row'),append(E('div'),E('span','order-id',o.id.replace(/^DEMO-(?:LNBE|TVT)-/,'LNBE-PREVIEW-')),E('h3','',place(e)),E('p','',fullDate(e.date)+' · '+totalQty(o.qty)+' ticket(s) · '+money(o.total)+' total'),E('p','','Actual charge: $0.00')),append(E('div','order-actions'),A('VIEW TICKET',orderURL(o.id),'btn btn-small'))));}page.append(list);
  }
  display(page,'orders');
 }

@@ -19,24 +19,42 @@
     },
     {
       "id": "community",
-      "label": "Brotherhood"
+      "label": "Echo Nation"
     }
   ],
   "articles": [
     {
+      "id": "echoes-new-identity",
+      "category": "announcements",
+      "title": "Leave Nothing But Echoes.",
+      "publishedOn": "2026-12-21",
+      "featured": true,
+      "cover": "assets/echo-sigil.png",
+      "coverAlt": "The turquoise Echo Sigil on white",
+      "summary": "A new name, a new visual identity and the same six equal creative voices.",
+      "body": [
+        "LEAVE NOTHING BUT ECHOES is the new identity of the music project. The turquoise Echo Sigil and the white Fallen Angel emblem bring its visual language together.",
+        "All six founders continue to shape the sound. The Beautiful Chaos catalog remains intact, with refreshed cover artwork, a redesigned merchandise collection and a worldwide community named ECHO NATION.",
+        "Explore the updated website and follow the existing Suno and Discord profiles for further project announcements."
+      ],
+      "link": {
+        "label": "Explore the new identity",
+        "href": "index.html#media"
+      }
+    },
+    {
       "id": "meet-the-six",
       "category": "band",
-      "title": "Six members. One Brotherhood.",
+      "title": "Six members. One sound. Endless echoes.",
       "publishedOn": "2026-12-20",
-      "featured": true,
-      "cover": "assets/tvt-band-group.webp?v=castfinal",
-      "coverAlt": "Group artwork of the six founding musicians of THE VELFET",
-      "summary": "Meet the six founding members of THE VELFET, united by music and an equal creative vision.",
+      "cover": "assets/band-corridor.webp?v=lnbe01",
+      "coverAlt": "Group artwork of the six founding musicians of LEAVE NOTHING BUT ECHOES",
+      "summary": "Meet the six founding members of LEAVE NOTHING BUT ECHOES, united by music and an equal creative vision.",
       "body": [
-        "THE VELFET is built around six creative voices. Riven, Zarek, Veyron, Kairo, Drax and Kaizen each bring a distinct musical perspective to the music project, with every member recognized as a co-founder.",
+        "LEAVE NOTHING BUT ECHOES is built around six creative voices. Riven, Zarek, Veyron, Kairo, Drax and Kaizen each bring a distinct musical perspective to the music project, with every member recognized as a co-founder.",
         "Riven shapes the drums, Zarek leads the melodic guitar passages, Veyron handles vocals, Kairo drives the rhythm guitar, Drax anchors the bass and Kaizen develops keyboard textures and progressive arrangements.",
         "The band's individual portraits and group artwork now introduce all six members together. Casual styling may evolve, while the signature formal stage identity remains: white for the vocalist and black for the five instrumentalists.",
-        "Six members. One sound. One Brotherhood."
+        "Six members. One sound. Endless Echoes."
       ],
       "link": {
         "label": "Meet the band",
@@ -46,15 +64,15 @@
     {
       "id": "welcome-to-newsroom",
       "category": "announcements",
-      "title": "Introducing THE VELFET Newsroom",
+      "title": "Introducing LEAVE NOTHING BUT ECHOES Newsroom",
       "publishedOn": "2026-12-20",
-      "cover": "assets/tvt-identity.webp",
-      "coverAlt": "THE VELFET burgundy and silver visual identity",
-      "summary": "The official website brings music updates, band announcements and Brotherhood information into one place.",
+      "cover": "assets/echo-sigil.png",
+      "coverAlt": "Turquoise Echo Sigil on white",
+      "summary": "The official website brings music updates, band announcements and Echo Nation information into one place.",
       "body": [
-        "Welcome to the Newsroom, the central place to explore updates from THE VELFET project. Announcements, releases, band news, community notes and tour information have their own categories.",
+        "Welcome to the Newsroom, the central place to explore updates from LEAVE NOTHING BUT ECHOES project. Announcements, releases, band news, community notes and tour information have their own categories.",
         "The archive is searchable, and each article has its own link. The site is available to read without an account.",
-        "Music continues to live on the official Suno artist profile, while the Brotherhood community is available on our official Discord. Future website announcements can be coordinated with community updates."
+        "Music continues to live on the official Suno artist profile, while ECHO NATION community is available on our official Discord. Future website announcements can be coordinated with community updates."
       ],
       "link": {
         "label": "Explore the Newsroom",
@@ -66,11 +84,11 @@
       "category": "music",
       "title": "Beautiful Chaos is here.",
       "timelineDate": "2012-12-18",
-      "cover": "assets/beautiful-chaos.webp",
+      "cover": "assets/beautiful-chaos.png",
       "coverAlt": "Beautiful Chaos album artwork",
       "summary": "The debut record brings eleven tracks together, including IF That Were Us, Written in Stone and TiMe (Another).",
       "body": [
-        "Beautiful Chaos is the debut album of THE VELFET. The album combines the power of hard rock with melodic, heavy and progressive elements across ten original tracks and an alternate version of TiMe.",
+        "Beautiful Chaos is the debut album of LEAVE NOTHING BUT ECHOES. The album combines the power of hard rock with melodic, heavy and progressive elements across ten original tracks and an alternate version of TiMe.",
         "The record explores love and admiration, the passage of time, longing, resilience and reflection. The featured tracks are Beautiful Chaos, IF That Were Us and Written in Stone.",
         "The album's project release chronology begins on 18 December 2012. The website provides its artwork and tracklist; all listening takes place through the official Suno artist profile."
       ],
@@ -82,31 +100,31 @@
     {
       "id": "welcome-brotherhood",
       "category": "community",
-      "title": "Welcome to TvT Brotherhood.",
-      "cover": "assets/tvt-identity.webp",
-      "coverAlt": "The silver winged THE VELFET crest on burgundy",
+      "title": "Welcome to ECHO NATION.",
+      "cover": "assets/echo-sigil.png",
+      "coverAlt": "Turquoise Echo Sigil on white",
       "summary": "A home for music discussion, fan art, project updates and worldwide community connections.",
       "body": [
-        "TvT Brotherhood is the global community for fans of THE VELFET. It brings together music discussions, fan art, community updates and connections with fans worldwide.",
-        "The crossed-fingers greeting represents connection, and the silver wings symbolize the identity shared by the project and community. United by Music. Bound by Brotherhood.",
-        "The official Discord community link is available in the Brotherhood section. Community members should respect other fans and protect personal information."
+        "ECHO NATION is the global community for fans of LEAVE NOTHING BUT ECHOES. It brings together music discussions, fan art, community updates and connections with fans worldwide.",
+        "The crossed-fingers greeting represents connection. The turquoise Echo Sigil symbolizes the identity shared by the project and community. One Sound. One Nation. Endless Echoes.",
+        "The official Discord community link is available in ECHO NATION section. Community members should respect other fans and protect personal information."
       ],
       "link": {
-        "label": "Explore Brotherhood",
-        "href": "index.html#brotherhood"
+        "label": "Explore Echo Nation",
+        "href": "index.html#echo-nation"
       }
     },
     {
       "id": "silver-wings",
       "category": "band",
-      "title": "The silver wings of TvT.",
-      "cover": "assets/tvt-crest.webp",
-      "coverAlt": "Silver winged TvT emblem",
-      "summary": "The meaning behind the winged crest, burgundy and silver, and the band's signature stage identity.",
+      "title": "Introducing the Echo Sigil.",
+      "cover": "assets/echo-sigil.png",
+      "coverAlt": "The turquoise Echo Sigil",
+      "summary": "A new visual identity in turquoise and marble white, with the Fallen Angel as the sculptural emblem.",
       "body": [
-        "The official visual identity of THE VELFET brings together burgundy red and silver. The winged shield, TvT monogram and knot express the connection at the center of the Brotherhood.",
-        "The floral symbol and crossed-fingers greeting represent beauty and connection. The formal stage look gives the band a recognizable silhouette without making one member the sole creative leader.",
-        "The artwork, band profiles and media gallery bring these elements together on the official website."
+        "The visual identity of LEAVE NOTHING BUT ECHOES pairs bright turquoise with pure white and marble sculpture. The Echo Sigil is the official wordless mark, and the Fallen Angel is the sculptural emblem.",
+        "The six co-founders retain their equal creative roles and signature stage clothing: white for the vocalist and black for the five instrumentalists.",
+        "Explore the new artwork and six member profiles on the website."
       ],
       "link": {
         "label": "View the media gallery",
@@ -117,11 +135,11 @@
       "id": "tour-status",
       "category": "tour",
       "title": "The Ascension Tour 2017",
-      "cover": "assets/tvt-ascension-tour-polished.png",
+      "cover": "assets/band-backstage.webp",
       "coverAlt": "Ascension Tour promotional artwork of the six members",
       "summary": "The Ascension Tour: an itinerary across the USA and Canada, including a festival archive reference.",
       "body": [
-        "THE ASCENSION TOUR 2017 brings together an itinerary from April 7 to June 11, with 19 headline dates and one festival stop across North America.",
+        "The Ascension Tour itinerary sketches 19 proposed headline dates and one festival archive reference across North America, from April 7 to June 11, 2017.",
         "The tour itinerary celebrates the fourth studio album planned for 2016 alongside music from earlier records. The May 7 reference is the historic Carolina Rebellion festival in Concord, North Carolina.",
         "Explore the city schedule, venue information and route map on the Tour page. Ticketing Preview · Dates and appearances unconfirmed; no ticket sales."
       ],

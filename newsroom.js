@@ -1,4 +1,4 @@
-/* THE VELFET Newsroom — shared catalog, filterable archive and standalone reader. */
+/* LEAVE NOTHING BUT ECHOES Newsroom — shared catalog, filterable archive and standalone reader. */
 (() => {
   'use strict';
   const $ = (s, scope = document) => scope.querySelector(s);
@@ -55,10 +55,10 @@
     if(localAsset(article.cover)) {
       img.src=article.cover;img.alt=article.coverAlt || '';
       // Keep the approved group photo intact; square artwork may use a full-frame tile.
-      if(article.cover.includes('tvt-band-group')) visual.classList.add('newsroom-group-art');
-      if(article.cover.includes('tvt-crest') || article.cover.includes('tvt-identity')) visual.classList.add('newsroom-emblem-art');
+      if(article.cover.includes('band-corridor')) visual.classList.add('newsroom-group-art');
+      if(article.cover.includes('echo-sigil')) visual.classList.add('newsroom-emblem-art');
     }else {
-      visual.classList.add('newsroom-emblem-art');img.src='assets/tvt-crest.webp';img.alt='';
+      visual.classList.add('newsroom-emblem-art');img.src='assets/echo-sigil.png';img.alt='';
     }
     img.loading=feature?'eager':'lazy';
     visual.append(img);
@@ -136,12 +136,12 @@
     const article=articles.find(a=>a.id===id);
     articleRoot.replaceChildren();
     if(!article) {
-      document.title='Article not found | THE VELFET';
+      document.title='Article not found | LEAVE NOTHING BUT ECHOES';
       articleRoot.append(element('h1','news-reader-title','Article not found.'),element('p','news-reader-lead','This article may no longer be available.'));
       const back=element('a','button outline','Browse all news');back.href='index.html#news';articleRoot.append(back);
       return;
     }
-    document.title=article.title+' | THE VELFET Newsroom';
+    document.title=article.title+' | LEAVE NOTHING BUT ECHOES Newsroom';
     const intro=element('header','news-reader-header');
     intro.append(metadata(article),element('h1','news-reader-title',article.title),element('p','news-reader-lead',article.summary));
     const share=element('button','button outline','Copy article link');share.type='button';

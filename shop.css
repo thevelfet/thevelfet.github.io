@@ -99,7 +99,7 @@
 .brother-hero-inner{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(240px,.7fr);gap:50px;align-items:center;padding-block:clamp(38px,6vw,80px)}
 .brother-hero-inner>img{width:100%;max-width:360px;justify-self:center;box-shadow:0 15px 40px #46203130;border:1px solid #a88d94}
 .brother-hero h1{font-size:clamp(2.8rem,5vw,4.9rem)}
-.chapter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.chapter-grid{display:grid;grid-template-columns:1fr;gap:20px}
 .chapter-card{padding:28px;background:#fffdfa;border:1px solid var(--border);border-top:3px solid #7a2038}.chapter-card h3{font-size:2.1rem}.chapter-card p:not(.eyebrow){margin:8px 0 15px}
 .benefit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .benefit-grid article{padding:24px;background:#fffdfa;border:1px solid var(--border)}.benefit-grid h3{font-size:1.7rem}.benefit-grid p{margin:8px 0 15px}

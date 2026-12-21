@@ -5,7 +5,7 @@ for(const interest of S.interests){const label=document.createElement('label'),i
 function render(prefs){
  summary.replaceChildren();summary.hidden=!prefs;reset.hidden=!prefs;
  if(!prefs)return;
- const heading=document.createElement('strong');heading.textContent=prefs.region==='Indonesia'?'Brotherhood Indonesia':'TvT Global';const p=document.createElement('p');p.textContent=prefs.interests.length?'Interests: '+prefs.interests.join(' · '):'No interests selected.';const label=document.createElement('p');label.className='micro';label.textContent='Local preferences only · No account or membership status granted';summary.append(heading,p,label);
+ const heading=document.createElement('strong');heading.textContent='TvT Brotherhood Worldwide';const p=document.createElement('p');p.textContent=prefs.interests.length?'Interests: '+prefs.interests.join(' · '):'No interests selected.';const label=document.createElement('p');label.className='micro';label.textContent='Local preferences only · No account or membership status granted';summary.append(heading,p,label);
 }
 function load(){const p=S.preferences();region.value=p?.region||'Global';for(const box of options.querySelectorAll('input'))box.checked=p?.interests.includes(box.value)||false;render(p);}
 form.addEventListener('submit',event=>{event.preventDefault();const prefs={region:region.value,interests:[...options.querySelectorAll('input:checked')].map(i=>i.value)};if(!S.regions.includes(prefs.region))return;if(S.write(S.KEYS.membership,prefs)){render(prefs);status.textContent='Preferences saved on this browser.';}else status.textContent='Browser storage is unavailable. Preferences were not saved.';});

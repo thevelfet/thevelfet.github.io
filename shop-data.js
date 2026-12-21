@@ -43,12 +43,12 @@
     if(old)old.quantity+=line.quantity;else next.push({...line});
     return {ok:true,lines:next};
   }
-  const regions=['Global','Indonesia'];
+  const regions=['Global'];
   const interests=['Music & releases','Community discussion','Fan art','Tour updates','Merchandise'];
   function preferences(){
     const value=read(KEYS.membership,null);
-    if(!value||!regions.includes(value.region))return null;
-    return {region:value.region,interests:Array.isArray(value.interests)?[...new Set(value.interests.filter(x=>interests.includes(x)))]:[]};
+    if(!value||typeof value!=='object')return null;
+    return {region:'Global',interests:Array.isArray(value.interests)?[...new Set(value.interests.filter(x=>interests.includes(x)))]:[]};
   }
   function orders(){
     const value=read(KEYS.orders,[]);

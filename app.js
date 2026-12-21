@@ -149,36 +149,6 @@ function openDialog(title,category,content){
 $('.dialog-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{document.body.style.overflow='';lastFocus?.focus({preventScroll:true});});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
-const products=[
- {id:'tee',name:'Silver Wings T-shirt',category:'apparel',label:'Apparel',visual:'tee',description:'An ivory T-shirt design featuring the TvT winged emblem, with black and burgundy colorways planned.'},
- {id:'fallen-print',name:'Fallen Angel Art Print',category:'collectibles',label:'Collectibles',visual:'poster',description:'A marble-inspired art print featuring the Fallen Angel emblem. This is part of the general emblem collection, not an album collection.'},
- {id:'pick',name:'Burgundy Guitar Pick',category:'accessories',label:'Accessories',visual:'pick',description:'A guitar pick design in deep burgundy with a silver TvT monogram.'},
- {id:'patch',name:'Brotherhood Crest Patch',category:'accessories',label:'Accessories',visual:'patch',description:'A circular patch design featuring the official burgundy and silver crest.'}
-];
-let saved = new Set();try{const data=JSON.parse(localStorage.getItem('tvt-saved')||'[]');if(Array.isArray(data))saved=new Set(data.filter(id=>products.some(p=>p.id===id)))}catch{}
-let filter='all',savedOnly=false;
-let toastTimer;function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('visible'),2500)}
-function productVisual(product){
- const box=document.createElement('div');box.className='product-visual';box.setAttribute('aria-hidden','true');
- if(product.visual==='tee'){const v=document.createElement('div');v.className='product-tee';const i=document.createElement('img');i.src='assets/tvt-crest.webp';i.alt='';v.append(i);box.append(v)}
- if(product.visual==='poster'){const i=document.createElement('img');i.className='product-print';i.src='assets/tvt-fallen-angel.png';i.alt='';box.append(i)}
- if(product.visual==='pick'){const v=document.createElement('div');v.className='product-pick';v.textContent='TvT';box.append(v)}
- if(product.visual==='patch'){const v=document.createElement('div');v.className='product-patch';const i=document.createElement('img');i.src='assets/tvt-identity.webp';i.alt='';v.append(i);box.append(v)}
- return box;
-}
-function toggleSave(id){if(saved.has(id)){saved.delete(id);toast('Removed from saved items')}else{saved.add(id);toast('Saved to your favorites')}try{localStorage.setItem('tvt-saved',JSON.stringify([...saved]))}catch{}renderCatalog();const target=$('[data-save="'+id+'"]');target?.focus({preventScroll:true});}
-function renderCatalog(){
- const catalog=$('#catalog');catalog.replaceChildren();$('#saved-count').textContent=saved.size;$('#saved-toggle').setAttribute('aria-pressed',String(savedOnly));
- $$('.filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
- const visible=products.filter(p=>(filter==='all'||p.category===filter)&&(!savedOnly||saved.has(p.id)));
- if(!visible.length){const p=document.createElement('p');p.className='empty';p.style.gridColumn='1 / -1';p.textContent='No matching items. Try another category or turn off Saved.';catalog.append(p);return}
- for(const p of visible){
-  const a=document.createElement('article');a.className='product';a.append(productVisual(p));
-  const heart=document.createElement('button');heart.className='heart'+(saved.has(p.id)?' saved':'');heart.type='button';heart.dataset.save=p.id;heart.textContent=saved.has(p.id)?'♥':'♡';heart.setAttribute('aria-label',(saved.has(p.id)?'Remove from saved: ':'Save ')+p.name);heart.setAttribute('aria-pressed',String(saved.has(p.id)));heart.addEventListener('click',()=>toggleSave(p.id));a.append(heart);
-  const meta=document.createElement('div');meta.className='product-meta';const label=document.createElement('span');label.textContent=p.label;const title=document.createElement('h3');title.textContent=p.name;const button=document.createElement('button');button.type='button';button.textContent='View details';button.addEventListener('click',()=>openDialog(p.name,'MERCHANDISE',[productVisual(p),p.description,'Not currently available to purchase.']));meta.append(label,title,button);a.append(meta);catalog.append(a);
- }
-}
-$$('.filters button').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;renderCatalog()}));$('#saved-toggle').addEventListener('click',()=>{savedOnly=!savedOnly;renderCatalog()});renderCatalog();
 $$('.gallery-item').forEach(b=>b.addEventListener('click',()=>{let img=document.createElement('img');img.className='dialog-img';img.src=b.dataset.image;img.alt=b.dataset.title;let link=document.createElement('a');link.className='button outline';link.href=b.dataset.image;link.download=b.dataset.title+'.'+(b.dataset.image.split('?')[0].split('.').pop()||'webp');link.textContent='Download artwork';openDialog(b.dataset.title,'MEDIA GALLERY',[img,link])}));
 const menu=$('.menu-toggle'),nav=$('#nav');
 function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation')}

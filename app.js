@@ -11,7 +11,7 @@ const $$ = (s, scope=document) => [...scope.querySelectorAll(s)];
   search.disabled = true;
   return;
  }
- let album = albums[0], selected = album.tracks[0]?.id || null, mode = 'all';
+ let album = albums.find(a=>a.id===new URLSearchParams(location.search).get('album')) || albums[0], selected = album.tracks[0]?.id || null, mode = 'all';
  let favorites = new Set();
  const storageKey = 'tvt-music-favorites-v1';
  try {
@@ -30,7 +30,7 @@ const $$ = (s, scope=document) => [...scope.querySelectorAll(s)];
   return Number.isNaN(parsed.getTime()) ? 'Release date TBA' : new Intl.DateTimeFormat('en-GB', {day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(parsed);
  };
  function fillAlbum(){
-  $('#album-cover').src = album.cover;
+  $('#album-cover').src = album.coverPreview || album.cover;
   $('#album-cover').alt = album.coverAlt || album.title + ' cover artwork';
   $('#album-title').textContent = album.title;
   $('#album-type').textContent = album.type;
@@ -41,6 +41,7 @@ const $$ = (s, scope=document) => [...scope.querySelectorAll(s)];
   $('#album-genres').replaceChildren(...(album.genres || []).map(genre => element('span','album-genre',genre)));
   $('#track-count').textContent = album.tracks.length + (album.tracks.length===1?' track':' tracks') + (album.tracks.some(t=>t.bonus)?' · includes bonus track':'');
   renderFeatured();
+  $$('.album-catalog-card').forEach(card=>card.setAttribute('aria-pressed',String(card.dataset.albumId===album.id)));
  }
  function renderFeatured(){
   const featured = album.tracks.filter(track => track.featured);
@@ -124,17 +125,32 @@ const $$ = (s, scope=document) => [...scope.querySelectorAll(s)];
    item.append(details);list.append(item);
   }
  }
- // The selector is displayed only when the catalog has more than one release.
+ // Released albums are generated from the same data as the track list.
+ function changeAlbum(id, updateUrl=true){
+  album=albums.find(release=>release.id===id)||albums[0];
+  select.value=album.id;selected=album.tracks[0]?.id||null;mode='all';search.value='';
+  fillAlbum();renderTracks();
+  if(updateUrl){
+   try{const url=new URL(location.href);url.searchParams.set('album',album.id);history.replaceState(null,'',url)}catch{}
+  }
+ }
+ const catalog=$('#album-catalog');
  for(const release of albums){
   const option=element('option','',release.title);
   option.value=release.id;select.append(option);
+  const card=element('button','album-catalog-card');card.type='button';card.dataset.albumId=release.id;
+  const img=element('img');img.src=release.coverPreview||release.cover;img.alt='';img.loading='lazy';
+  const body=element('span','album-catalog-copy');body.append(element('strong','',release.title),element('span','',releaseLabel(release.releaseDate)+' · '+release.tracks.length+' tracks'));
+  card.append(img,body);card.addEventListener('click',()=>changeAlbum(release.id));catalog.append(card);
  }
- chooser.hidden=albums.length<2;
- select.addEventListener('change',()=>{
-  album=albums.find(release=>release.id===select.value)||albums[0];
-  selected=album.tracks[0]?.id||null;mode='all';search.value='';
-  fillAlbum();renderTracks();
- });
+ select.value=album.id;chooser.hidden=albums.length<2;
+ select.addEventListener('change',()=>changeAlbum(select.value));
+ const roadmap=$('#release-roadmap');
+ for(const plan of window.LNBE_RELEASE_PLAN||[]){
+  const card=element('article','roadmap-card');
+  card.append(element('strong','',String(plan.year)),element('span','',plan.plannedTracks?plan.plannedTracks+' tracks planned':'Record planned'),element('small','','Not released'));
+  roadmap.append(card);
+ }
  search.addEventListener('input',()=>{if(!selected) selected=visibleTracks()[0]?.id||null;renderTracks()});
  $$('.music-filters button').forEach(button=>button.addEventListener('click',()=>{mode=button.dataset.musicFilter;selected=visibleTracks()[0]?.id||null;renderTracks()}));
  fillAlbum();renderTracks();
@@ -150,12 +166,36 @@ $('.dialog-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{document.body.style.overflow='';lastFocus?.focus({preventScroll:true});});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
 $$('.gallery-item').forEach(b=>b.addEventListener('click',()=>{let img=document.createElement('img');img.className='dialog-img';img.src=b.dataset.image;img.alt=b.dataset.title;let link=document.createElement('a');link.className='button outline';link.href=b.dataset.image;link.download=b.dataset.title+'.'+(b.dataset.image.split('?')[0].split('.').pop()||'webp');link.textContent='Download artwork';openDialog(b.dataset.title,'MEDIA GALLERY',[img,link])}));
+
+const memberDetails={
+ Riven:'The rhythmic engine of the six, bringing dynamic drum patterns, expressive fills and double-kick energy to the heavier passages.',
+ Zarek:'Melodic solos and technical lead passages bring contrast to the heavy guitar arrangements, from expressive melodies to progressive instrumental sections.',
+ Veyron:'Clean melodies, powerful belts and moments of intensity carry the vocal arrangements. The signature white formal stage outfit distinguishes the vocal role, not creative authority.',
+ Kairo:'Driving riffs, powerful chord progressions and rhythm-guitar foundations shape the weight and momentum of the band’s arrangements.',
+ Drax:'Bass anchors the guitar and drum interplay, adding low-end weight, groove and rhythmic movement to the music.',
+ Kaizen:'Keyboard textures, atmospheric layers and multi-instrumental arrangements help bring the progressive sound together.'
+};
+$$('.member-profile-open').forEach(button=>{
+ const card=button.closest('.band-member-card'),name=$('h3',card).textContent;
+ const role=$('.band-member-role',card).textContent;
+ button.setAttribute('aria-label','View profile of '+name);
+ function show(){
+  const portrait=$('.band-member-portrait',card).cloneNode();portrait.className='dialog-img member-dialog-portrait';portrait.removeAttribute('loading');
+  const heading=document.createElement('h3');heading.textContent=role+' · Co-founder';
+  const link=document.createElement('a');link.className='button outline';link.href='gallery/index.html?filter=portraits#'+name.toLowerCase();link.textContent='View portrait gallery';
+  const image=document.createElement('img');image.className='dialog-img member-dialog-group';image.src='assets/band-cathedral.webp';image.alt='All six founding members together';
+  const statement='One of six equal founders. Every member participates in the project’s creative direction.';
+  openDialog(name,'THE SIX FOUNDERS',[portrait,heading,memberDetails[name],statement,image,link]);
+ }
+ button.addEventListener('click',show);
+});
+
 const menu=$('.menu-toggle'),nav=$('#nav');
 function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation')}
 menu.addEventListener('click',()=>{const isOpen=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(isOpen));menu.setAttribute('aria-label',isOpen?'Close navigation':'Open navigation')});
-$$('#nav a').forEach(a=>a.addEventListener('click',()=>closeMenu()));window.addEventListener('resize',()=>{if(innerWidth>800)closeMenu()});
+$$('#nav a').forEach(a=>a.addEventListener('click',()=>closeMenu()));window.addEventListener('resize',()=>{if(innerWidth>960)closeMenu()});
 const navLinks=$$('#nav a');let current='';
-const sections=navLinks.map(a=>$(a.hash));
+const sections=navLinks.map(a=>a.hash&&$(a.hash)).filter(Boolean);
 function updateNavigation(){let currentId='home';for(const section of sections){if(section.getBoundingClientRect().top<=160)currentId=section.id;}
  if(current!==currentId){current=currentId;navLinks.forEach(a=>{const active=a.hash==='#'+currentId;a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})}}
 window.addEventListener('scroll',updateNavigation,{passive:true});updateNavigation();

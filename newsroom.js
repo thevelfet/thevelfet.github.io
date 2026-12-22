@@ -19,7 +19,7 @@
   const articleUrl = article => 'news.html?article=' + encodeURIComponent(article.id);
   const validId = id => typeof id === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id);
   const localAsset = value => typeof value === 'string' && /^assets\/[a-zA-Z0-9_./-]+(?:\?[a-zA-Z0-9_=&-]+)?$/.test(value) && !value.includes('..');
-  const validLink = value => typeof value === 'string' && /^(?:index\.html#[a-z-]+|https:\/\/suno\.com\/@thevft|https:\/\/discord\.gg\/BJ2TeWMTJ)$/.test(value);
+  const validLink = value => typeof value === 'string' && /^(?:index\.html#[a-z-]+|gallery\/index\.html|https:\/\/suno\.com\/@thevft|https:\/\/discord\.gg\/BJ2TeWMTJ)$/.test(value);
   let categories = [], articles = [];
   const labelFor = article => categories.find(c => c.id === article.category)?.label || 'News';
   async function loadCatalog() {
@@ -55,8 +55,8 @@
     if(localAsset(article.cover)) {
       img.src=article.cover;img.alt=article.coverAlt || '';
       // Keep the approved group photo intact; square artwork may use a full-frame tile.
-      if(article.cover.includes('band-corridor')) visual.classList.add('newsroom-group-art');
-      if(article.cover.includes('echo-sigil')) visual.classList.add('newsroom-emblem-art');
+      if(article.cover.includes('band-')) visual.classList.add('newsroom-group-art');
+      if(article.cover.includes('echo-sigil') || article.cover.includes('fallen-angel')) visual.classList.add('newsroom-emblem-art');
     }else {
       visual.classList.add('newsroom-emblem-art');img.src='assets/echo-sigil.png';img.alt='';
     }

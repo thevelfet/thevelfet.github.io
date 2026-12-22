@@ -14,6 +14,7 @@ window.LNBE_DISCOGRAPHY = [
     releaseDate: '2012-12-18',
     type: 'Debut studio album',
     cover: 'assets/beautiful-chaos.png',
+    coverPreview: 'assets/beautiful-chaos.webp',
     coverAlt: 'Beautiful Chaos album artwork: a cracked white marble angel',
     genres: ['Hard Rock', 'Heavy Metal', 'Progressive Metal', 'Rock Ballad'],
     description: 'The debut era brings powerful rock and expressive melodies together: love, longing, resilience, nostalgia and the passage of time. Ten original tracks and an alternate version of TiMe close the record.',
@@ -31,4 +32,13 @@ window.LNBE_DISCOGRAPHY = [
       {id: 'time-another', title: 'TiMe (Another)', theme: 'Alternate version', bonus: true, description: 'An alternate version of TiMe, retained as the closing track because both versions brought something different to the album.'}
     ]
   }
+];
+
+// Planned chronology. Move an album into LNBE_DISCOGRAPHY only once a real
+// title, cover art and finished tracklist are available.
+window.LNBE_RELEASE_PLAN = [
+  {year:2013, plannedTracks:12},
+  {year:2015, plannedTracks:10},
+  {year:2016, plannedTracks:10},
+  {year:2018}, {year:2022}, {year:2023}
 ];

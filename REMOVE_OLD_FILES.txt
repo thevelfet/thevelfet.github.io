@@ -1,0 +1,18 @@
+OPTIONAL REPOSITORY CLEANUP — not required for the new pages to work.
+If updating a repository by uploading files rather than replacing the tree,
+these old, unused files can still remain on GitHub. Remove only these exact
+paths if desired; do not remove assets/favicon.png or brotherhood/index.html.
+
+assets/tvt-fallen-angel.png
+assets/tvt-ticket-emblem.png
+assets/tvt-identity.webp
+assets/tvt-crest.webp
+assets/tvt-band-group.webp
+assets/tvt-ascension-tour.png
+assets/tvt-ascension-tour-polished.png
+assets/merch-marble-lookbook.png
+assets/veyron.webp
+assets/products/collections.png
+assets/products/accessories.png
+assets/products/crest.png
+brotherhood/brotherhood.js

@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "categories": [
     {
       "id": "announcements",
@@ -29,8 +29,8 @@
       "title": "Leave Nothing But Echoes.",
       "publishedOn": "2026-12-21",
       "featured": true,
-      "cover": "assets/echo-sigil.png",
-      "coverAlt": "The turquoise Echo Sigil on white",
+      "cover": "assets/band-cathedral.webp",
+      "coverAlt": "Cathedral artwork of the six founders in their signature formal clothing",
       "summary": "A new name, a new visual identity and the same six equal creative voices.",
       "body": [
         "LEAVE NOTHING BUT ECHOES is the new identity of the music project. The turquoise Echo Sigil and the white Fallen Angel emblem bring its visual language together.",
@@ -47,7 +47,7 @@
       "category": "band",
       "title": "Six members. One sound. Endless echoes.",
       "publishedOn": "2026-12-20",
-      "cover": "assets/band-corridor.webp?v=lnbe01",
+      "cover": "assets/band-corridor.webp?v=lnbe02",
       "coverAlt": "Group artwork of the six founding musicians of LEAVE NOTHING BUT ECHOES",
       "summary": "Meet the six founding members of LEAVE NOTHING BUT ECHOES, united by music and an equal creative vision.",
       "body": [
@@ -66,8 +66,8 @@
       "category": "announcements",
       "title": "Introducing LEAVE NOTHING BUT ECHOES Newsroom",
       "publishedOn": "2026-12-20",
-      "cover": "assets/echo-sigil.png",
-      "coverAlt": "Turquoise Echo Sigil on white",
+      "cover": "assets/band-lobby.webp",
+      "coverAlt": "The six founders in a modern lobby",
       "summary": "The official website brings music updates, band announcements and Echo Nation information into one place.",
       "body": [
         "Welcome to the Newsroom, the central place to explore updates from LEAVE NOTHING BUT ECHOES project. Announcements, releases, band news, community notes and tour information have their own categories.",
@@ -118,8 +118,8 @@
       "id": "silver-wings",
       "category": "band",
       "title": "Introducing the Echo Sigil.",
-      "cover": "assets/echo-sigil.png",
-      "coverAlt": "The turquoise Echo Sigil",
+      "cover": "assets/fallen-angel.webp",
+      "coverAlt": "White marble Fallen Angel emblem",
       "summary": "A new visual identity in turquoise and marble white, with the Fallen Angel as the sculptural emblem.",
       "body": [
         "The visual identity of LEAVE NOTHING BUT ECHOES pairs bright turquoise with pure white and marble sculpture. The Echo Sigil is the official wordless mark, and the Fallen Angel is the sculptural emblem.",
@@ -128,7 +128,7 @@
       ],
       "link": {
         "label": "View the media gallery",
-        "href": "index.html#media"
+        "href": "gallery/index.html"
       }
     },
     {
